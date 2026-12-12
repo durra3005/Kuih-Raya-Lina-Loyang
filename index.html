@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lina Loyang | Kuih Raya Tradisional</title>
+    
+    <!-- ✅ FONT DARI GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;600&family=Playfair+Display:wght@700;900&family=Georgia&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #fbf0eb; /* ✅ WARNA NUDE */
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        .header-wrapper {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .brand-top {
+            font-family: 'Cormorant Infant', serif;
+            font-size: 27.6px; /* ✅ SAIZ PERSIS */
+            color: #405035; /* ✅ HIJAU GELAP */
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .raya-main {
+            font-family: 'Playfair Display', serif;
+            font-size: 101px; /* ✅ SAIZ PERSIS */
+            font-weight: 900;
+            color: #3a4a2f;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+        .tagline-bottom {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 16px; /* ✅ SAIZ PERSIS */
+            color: #4a5a3f;
+            letter-spacing: 1.5px;
+            margin-top: 15px;
+        }
+        /* === BAHAGIAN KUIH === */
+        .kuih-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+        .kuih-card {
+            background: #e8ded4;
+            border-radius: 0; /* ✅ BUCU TAJAM */
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+        .kuih-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        .kuih-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 0;
+        }
+        .kuih-card h3 {
+            margin: 12px 0 6px;
+            color: #4b3c32;
+            font-family: Georgia, serif;
+        }
+        .kuih-card .harga {
+            color: #8b3b25;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .cart-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #405035;
+            color: white;
+            border: none;
+            padding: 16px 22px;
+            border-radius: 0;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+            z-index: 100;
+        }
+        .pop-up {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+            z-index: 999;
+            overflow-y: auto;
+        }
+        .pop-up-content {
+            background: #fbf0eb;
+            border-radius: 0;
+            max-width: 520px;
+            width: 100%;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        .image-slider {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        .image-slider img {
+            width: 100%;
+            border-radius: 0;
+        }
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 0;
+            font-size: 22px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #405035;
+        }
+        .prev {left: 10px;}
+        .next {right: 10px;}
+        .pop-up-content h2 {
+            color: #4b3c32;
+            margin-top: 16px;
+            font-family: Georgia, serif;
+        }
+        .pop-up-content .desc {
+            color: #5a4a3f;
+            margin: 10px 0;
+        }
+        .pop-up-content .price-big {
+            color: #8b3b25;
+            font-weight: bold;
+            font-size: 22px;
+        }
+        .add-cart {
+            background: #405035;
+            color: white;
+            border: none;
+            padding: 13px;
+            width: 100%;
+            border-radius: 0;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+        .close {
+            float: right;
+            font-size: 26px;
+            cursor: pointer;
+            color: #405035;
+        }
+        .cart-page h2 {
+            color: #405035;
+            text-align: center;
+            margin-bottom: 20px;
+            font-family: Georgia, serif;
+        }
+        .cart-items {
+            margin-bottom: 20px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #f3e4dc;
+            border-radius: 0;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .cart-item .item-info {
+            flex: 1 1 100%;
+            margin-bottom: 8px;
+        }
+        .cart-item .item-name {
+            font-weight: bold;
+            color: #4b3c32;
+        }
+        .cart-item .item-qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cart-item button.qty-btn {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: #405035;
+            color: white;
+            border-radius: 0;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .cart-item .item-price {
+            font-weight: bold;
+            color: #8b3b25;
+        }
+        .total-row {
+            text-align: right;
+            font-size: 20px;
+            font-weight: bold;
+            color: #405035;
+            padding: 15px 0;
+            border-top: 1px dashed #d1c0b0;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            color: #405035;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1c0b0;
+            border-radius: 0;
+            font-size: 15px;
+            background: #fff9f5;
+        }
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        .submit-order {
+            background: #8b3b25;
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 0;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .submit-order:disabled {
+            background: #c9b0a0;
+            cursor: not-allowed;
+        }
+        .success-msg {
+            text-align: center;
+            padding: 30px 10px;
+            display: none;
+        }
+        .success-msg h3 {
+            color: #407040;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        .success-msg p {
+            color: #605045;
+        }
+        .continue-btn {
+            background: #405035;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 0;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .empty-cart {
+            text-align: center;
+            color: #908075;
+            padding: 30px !important;
+        }
+        /* ✅ RESPONSIVE — untuk skrin kecil */
+        @media (max-width: 600px) {
+            .raya-main {
+                font-size: 60px;
+            }
+            .brand-top {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ✅ BAHAGIAN HEADER PERSIS MACAM AWANK -->
+    <div class="header-wrapper">
+        <div class="brand-top">KUIH LINA LOYANG</div>
+        <div class="raya-main">
+            SELAMAT<br>
+            HARI RAYA
+        </div>
+        <div class="tagline-bottom">Menghidang Rasa, Mengimbau Kenangan</div>
+    </div>
+
+    <!-- ✅ SENARAI KUIH -->
+    <div class="kuih-container">
+        <div class="kuih-card" onclick="bukaPopUp('Tart Nenas', 18, ['tartnenas1.jpg','tartnenas2.jpg','tartnenas3.jpg'], 'Tart nenas yang manis, berkulit lembut & isian nenas asli!')">
+            <img src="tartnenas1.jpg" alt="Tart Nenas">
+            <h3>Tart Nenas</h3>
+            <div class="harga">RM18.00</div>
+        </div>
+        <div class="kuih-card" onclick="bukaPopUp('Biskut Mazola', 16, ['mazola1.jpg','mazola2.jpg'], 'Biskut mazola yang rangup, berlapis gula, kegemaran semua!')">
+            <img src="mazola1.jpg" alt="Biskut Mazola">
+            <h3>Biskut Mazola</h3>
+            <div class="harga">RM16.00</div>
+        </div>
+        <div class="kuih-card" onclick="bukaPopUp('Biskut Semperit', 15, ['semperit1.jpg'], 'Biskut semperit yang cair di mulut, berlemak santan asli!')">
+            <img src="semperit1.jpg" alt="Biskut Semperit">
+            <h3>Biskut Semperit</h3>
+            <div class="harga">RM15.00</div>
+        </div>
+        <div class="kuih-card" onclick="bukaPopUp('Brownies', 20, ['brownies1.jpg','brownies2.jpg'], 'Brownies coklat yang lembap, pekat & manis sederhana!')">
+            <img src="brownies1.jpg" alt="Brownies">
+            <h3>Brownies</h3>
+            <div class="harga">RM20.00</div>
+        </div>
+        <div class="kuih-card" onclick="bukaPopUp('Kuih Suji', 14, ['suji1.jpg'], 'Kuih suji yang lembut, berbau harum & manis sederhana!')">
+            <img src="suji1.jpg" alt="Kuih Suji">
+            <h3>Kuih Suji</h3>
+            <div class="harga">RM14.00</div>
+        </div>
+    </div>
+
+    <button class="cart-btn" onclick="bukaCart()">🛒 Troli (<span id="jumlahItem">0</span>)</button>
+
+    <!-- ✅ POP-UP KUIH -->
+    <div class="pop-up" id="popUpKuih">
+        <div class="pop-up-content">
+            <span class="close" onclick="tutupPopUp()">&times;</span>
+            <div class="image-slider">
+                <button class="slider-btn prev" onclick="gambarSebelum()">&#8249;</button>
+                <img id="gambarPopUp" src="" alt="">
+                <button class="slider-btn next" onclick="gambarSeterusnya()">&#8250;</button>
+            </div>
+            <h2 id="namaPopUp"></h2>
+            <p class="desc" id="peneranganPopUp"></p>
+            <div class="price-big" id="hargaPopUp"></div>
+            <button class="add-cart" onclick="tambahKeTroli()">Tambah ke Troli</button>
+        </div>
+    </div>
+
+    <!-- ✅ POP-UP TROLI -->
+    <div class="pop-up" id="popUpCart">
+        <div class="pop-up-content cart-page">
+            <span class="close" onclick="tutupCart()">&times;</span>
+            <div id="cartContent">
+                <h2>Troli Pesanan</h2>
+                <div class="cart-items" id="cartItemsList">
+                    <p class="empty-cart">Troli anda masih kosong</p>
+                </div>
+                <div class="total-row">Jumlah: RM <span id="totalHarga">0.00</span></div>
+                
+                <div id="orderForm">
+                    <div class="form-group">
+                        <label>Nama Penuh:</label>
+                        <input type="text" id="custNama" placeholder="Nama anda..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>No. Telefon:</label>
+                        <input type="tel" id="custTelefon" placeholder="012-3456789" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Alamat Penghantaran:</label>
+                        <textarea id="custAlamat" placeholder="Alamat lengkap..." required></textarea>
+                    </div>
+                    <button class="submit-order" id="submitBtn" onclick="hantarPesanan()">Hantar Pesanan</button>
+                </div>
+                
+                <div class="success-msg" id="successMsg">
+                    <h3>✅ Terima Kasih!</h3>
+                    <p>Pesanan anda telah berjaya dihantar.<br>Kami akan hubungi anda secepat mungkin!</p>
+                    <button class="continue-btn" onclick="tutupCart()">Kembali</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const APPS_SCRIPT_URL = "TAMPAL_URL_WEB_APP_ANDA_DI_SINI";
+
+        let cart = [];
+        let namaKuihSekarang;
+        let hargaKuihSekarang;
+        let senaraiGambar = [];
+        let indexGambar = 0;
+
+        function bukaPopUp(nama, harga, gambarArray, desc) {
+            namaKuihSekarang = nama;
+            hargaKuihSekarang = harga;
+            senaraiGambar = gambarArray;
+            indexGambar = 0;
+            document.getElementById("gambarPopUp").src = senaraiGambar[indexGambar];
+            document.getElementById("namaPopUp").innerText = nama;
+            document.getElementById("peneranganPopUp").innerText = desc;
+            document.getElementById("hargaPopUp").innerText = "RM" + harga.toFixed(2);
+            document.getElementById("popUpKuih").style.display = "flex";
+        }
+
+        function gambarSebelum(){
+            indexGambar--;
+            if(indexGambar < 0) indexGambar = senaraiGambar.length - 1;
+            document.getElementById("gambarPopUp").src = senaraiGambar[indexGambar];
+        }
+
+        function gambarSeterusnya(){
+            indexGambar++;
+            if(indexGambar >= senaraiGambar.length) indexGambar = 0;
+            document.getElementById("gambarPopUp").src = senaraiGambar[indexGambar];
+        }
+
+        function tutupPopUp() {
+            document.getElementById("popUpKuih").style.display
