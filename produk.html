@@ -502,6 +502,14 @@ function bukaPopUp(nama, harga, senaraiGambar, penerangan) {
     document.getElementById('hargaPopUp').textContent = "RM" + harga + ".00";
     document.getElementById('gambarPopUp').src = senaraiGambar[0];
     document.getElementById('popUpKuih').style.display = 'flex';
+    
+    const pilihanCombo = document.getElementById('pilihanCombo');
+    if (nama === "Set Rahmah") {
+        pilihanCombo.style.display = 'block';
+        document.querySelectorAll('input[name="comboRahmah"]').forEach(r => r.checked = false);
+    } else {
+        pilihanCombo.style.display = 'none';
+    }
 }
 
 // === TUTUP POP-UP PRODUK ===
