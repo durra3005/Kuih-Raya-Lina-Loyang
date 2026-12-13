@@ -441,7 +441,10 @@
                     <label>Alamat Penghantaran</label>
                     <textarea id="alamatPelanggan"></textarea>
                 </div>
-                
+                <div class="form-group">
+    <label>Nota Tambahan (jika ada)</label>
+    <textarea id="notaPelanggan"></textarea>
+</div>
                 <button class="submit-order" onclick="hantarPesanan()">Hantar Pesanan</button>
                 <div id="statusMsg" style="margin-top:15px; text-align:center;"></div>
             </div>
@@ -589,59 +592,6 @@ function kemaskiniTroli() {
     senarai.innerHTML = html;
 }
 
-// === HANTAR PESANAN KE GOOGLE SHEETS ===
-async function hantarPesanan() {
-    const nama = document.getElementById('namaPelanggan').value.trim();
-    const telefon = document.getElementById('telefonPelanggan').value.trim();
-    const alamat = document.getElementById('alamatPelanggan').value.trim();
-    const nota = document.getElementById('notaPelanggan').value.trim();
-    const status = document.getElementById('statusMsg');
-
-    // Semak borang
-    if(!nama || !telefon || !alamat) {
-        status.innerHTML = `<p style="color:#8b3b25">⚠️ Sila isi semua maklumat wajib!</p>`;
-        return;
-    }
-
-    status.innerHTML = `<p style="color:#405035">⏳ Sedang menghantar pesanan...</p>`;
-
-    // Kira jumlah
-    let jumlahHarga = troli.reduce((sum, item) => sum + (item.harga * item.kuantiti), 0);
-
-    const pesanan = {
-        nama: nama,
-        telefon: telefon,
-        alamat: alamat,
-        nota: nota,
-        items: troli,
-        jumlahHarga: jumlahHarga
-    };
-
-    try {
-        const response = await fetch(APPS_SCRIPT_ORDER_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(pesanan)
-        });
-
-        status.innerHTML = `<p style="color:#407040; font-weight:bold;">✅ Terima Kasih! Pesanan Berjaya Dihantar!</p><p style="color:#555; font-size:14px;">Kami akan hubungi anda secepat mungkin.</p>`;
-        
-        // Kosongkan troli & borang
-        troli = [];
-        kemaskiniTroli();
-        document.getElementById('namaPelanggan').value = '';
-        document.getElementById('telefonPelanggan').value = '';
-        document.getElementById('alamatPelanggan').value = '';
-        document.getElementById('notaPelanggan').value = '';
-        
-        // Tutup troli selepas 4 saat
-        setTimeout(() => tutupCart(), 4000);
-
-    } catch (error) {
-        status.innerHTML = `<p style="color:#8b3b25">❌ Ralat: ${error.message}</p>`;
-    }
-}
 // === HANTAR PESANAN KE GOOGLE SHEETS ===
 async function hantarPesanan() {
     const nama = document.getElementById('namaPelanggan').value.trim();
