@@ -379,6 +379,7 @@
 
     <button class="cart-btn" onclick="bukaCart()">🛒 Troli (<span id="jumlahItem">0</span>)</button>
 
+    <!-- POP-UP PRODUK -->
     <div class="pop-up" id="popUpKuih">
         <div class="pop-up-content">
             <span class="close" onclick="tutupPopUp()">&times;</span>
@@ -394,16 +395,18 @@
         </div>
     </div>
 
-    <div class="pop-up" id="popUpCart">
-        <div class="pop-up-content cart-page">
-            <span class="close" onclick="tutupPopUp()">&times;</span>
-            <div id="cartContent">
-                <h2>Troli Pesanan</h2>
-                <div class="cart-items" id="cartItemsList">
-                    <p class="empty-cart">Troli anda masih kosong</p>
-                </div>
-                
-                   <!-- 🎵 LAGU RAYA (BIARKAN SATU SAHAJA!) -->
+    <!-- SIDEBAR TROLI -->
+    <div id="cartSidebar" class="pop-up" style="display:none;">
+        <div class="pop-up-content cart-page" style="max-width: 420px; margin-left: auto; height: 100vh; margin: 0;">
+            <span class="close" onclick="tutupCart()">&times;</span>
+            <h2>Troli Pesanan</h2>
+            <div class="cart-items" id="cartItemsList">
+                <p class="empty-cart">Troli anda masih kosong</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- LAGU RAYA -->
     <audio loop id="bg-music">
         <source src="laguraya-mp3.mp3" type="audio/mpeg">
         Pelayar anda tidak menyokong audio.
@@ -419,11 +422,20 @@
         });
     </script>
 
-  <script>
+    <script>
 // === PEMBOLEHUBAH UTAMA ===
 let produkSemasa;
 let gambarSemasa = 0;
 let troli = [];
+
+// === BUKA & TUTUP TROLI ===
+function bukaCart() {
+    kemaskiniTroli();
+    document.getElementById('cartSidebar').style.display = 'flex';
+}
+function tutupCart() {
+    document.getElementById('cartSidebar').style.display = 'none';
+}
 
 // === BUKA POP-UP PRODUK ===
 function bukaPopUp(nama, harga, senaraiGambar, penerangan) {
@@ -442,12 +454,12 @@ function bukaPopUp(nama, harga, senaraiGambar, penerangan) {
     document.getElementById('popUpKuih').style.display = 'flex';
 }
 
-// === TUTUP POP-UP (FUNGSI PANGKAH ×) ===
+// === TUTUP POP-UP PRODUK ===
 function tutupPopUp() {
     document.getElementById('popUpKuih').style.display = 'none';
 }
 
-// === GAMBAR SEBELUM / SETERUSNYA ===
+// === NAVIGASI GAMBAR ===
 function gambarSebelum() {
     gambarSemasa--;
     if(gambarSemasa < 0) gambarSemasa = produkSemasa.gambar.length - 1;
@@ -463,7 +475,6 @@ function gambarSeterusnya() {
 function tambahKeTroli() {
     if(!produkSemasa) return;
 
-    // Kalau Set Rahmah, mesti pilih combo dulu
     if(produkSemasa.nama === "Set Rahmah") {
         const pilihan = document.querySelector('input[name="comboRahmah"]:checked');
         if(!pilihan) {
@@ -473,7 +484,6 @@ function tambahKeTroli() {
         produkSemasa.pilihan = pilihan.value;
     }
 
-    // Semak dah ada ke dalam troli
     let dahAda = false;
     for(let i = 0; i < troli.length; i++) {
         if(troli[i].nama === produkSemasa.nama && troli[i].combo === (produkSemasa.pilihan || "")) {
@@ -482,8 +492,6 @@ function tambahKeTroli() {
             break;
         }
     }
-
-    // Kalau belum ada, tambah baru
     if(!dahAda) {
         troli.push({
             nama: produkSemasa.nama,
@@ -497,9 +505,12 @@ function tambahKeTroli() {
     tutupPopUp();
 }
 
-// === KEMASKINI SENARAI TROLI ===
+// === KEMASKINI TROLI ===
 function kemaskiniTroli() {
     const senarai = document.getElementById('cartItemsList');
+    const jumlahEl = document.getElementById('jumlahItem');
+
+    jumlahEl.textContent = troli.length;
 
     if(troli.length === 0) {
         senarai.innerHTML = "<p class='empty-cart'>Troli anda masih kosong</p>";
@@ -515,13 +526,14 @@ function kemaskiniTroli() {
         <div class="cart-item">
             <div class="item-info">
                 <div class="item-name">${item.nama}</div>
-                ${item.combo ? `<small>📌 Combo: ${item.combo}</small>` : ""}
+                ${item.combo ? `<small>📌 ${item.combo}</small>` : ""}
             </div>
             <div class="item-price">RM${item.harga * item.kuantiti}.00</div>
-            <div class="qty-controls">
+            <div style="display:flex; gap:8px; align-items:center; margin-top:8px;">
                 <button onclick="kurangkanKuantiti(${indeks})" class="qty-btn">-</button>
-                <span class="qty-num">${item.kuantiti}</span>
+                <span>${item.kuantiti}</span>
                 <button onclick="tambahkanKuantiti(${indeks})" class="qty-btn">+</button>
+                <button onclick="buangItem(${indeks})" class="qty-btn" style="margin-left:auto;">&times;</button>
             </div>
         </div>`;
     });
@@ -530,7 +542,7 @@ function kemaskiniTroli() {
     senarai.innerHTML = html;
 }
 
-// === KUANTITI: TAMBAH / KURANG / BUANG ===
+// === KUANTITI & BUANG ===
 function tambahkanKuantiti(indeks) {
     troli[indeks].kuantiti++;
     kemaskiniTroli();
@@ -540,6 +552,10 @@ function kurangkanKuantiti(indeks) {
     if(troli[indeks].kuantiti <= 0) {
         troli.splice(indeks, 1);
     }
+    kemaskiniTroli();
+}
+function buangItem(indeks) {
+    troli.splice(indeks, 1);
     kemaskiniTroli();
 }
 </script>
