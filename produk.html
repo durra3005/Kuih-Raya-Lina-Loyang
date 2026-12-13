@@ -347,7 +347,7 @@
 
         <!-- KUIH SUJI -->
         <div class="kuih-card" onclick="bukaPopUp('Kuih Suji', 20, 
-            ['suji1-bg.jpg','suji2-bg.jpg','suji3-bg.jpg'], 
+            ['suji1-bg.jpg','suji2-bg.jpg','suji3-bg.jpg'], #
             'Kuih suji yang rangup dan rasa lemak yang tersendiri,!')">
             <img src="suji1-bg.jpg" alt="Kuih Suji">
             <h3>Kuih Suji</h3>
@@ -418,13 +418,35 @@
         </div>
     </div>
 
-    <!-- SIDEBAR TROLI -->
+        <!-- SIDEBAR TROLI -->
     <div id="cartSidebar" class="pop-up" style="display:none;">
-        <div class="pop-up-content cart-page" style="max-width: 420px; margin-left: auto; height: 100vh; margin: 0;">
+        <div class="pop-up-content cart-page" style="max-width: 420px; margin-left: auto; height: 100vh; overflow-y: auto; margin: 0;">
             <span class="close" onclick="tutupCart()">&times;</span>
             <h2>Troli Pesanan</h2>
             <div class="cart-items" id="cartItemsList">
                 <p class="empty-cart">Troli anda masih kosong</p>
+            </div>
+
+            <!-- BORANG PESANAN -->
+            <div id="orderForm" style="display:none; margin-top:20px;">
+                <div class="form-group">
+                    <label>Nama Penuh</label>
+                    <input type="text" id="namaPelanggan" placeholder="Contoh: Siti Aminah" required>
+                </div>
+                <div class="form-group">
+                    <label>Nombor Telefon</label>
+                    <input type="tel" id="telefonPelanggan" placeholder="Contoh: 012-3456789" required>
+                </div>
+                <div class="form-group">
+                    <label>Alamat Penghantaran</label>
+                    <textarea id="alamatPelanggan" placeholder="Tulis alamat lengkap untuk penghantaran" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Nota Tambahan (jika ada)</label>
+                    <textarea id="notaPelanggan" placeholder="Contoh: Hantar waktu petang"></textarea>
+                </div>
+                <button class="submit-order" onclick="hantarPesanan()">✅ Hantar Pesanan</button>
+                <div id="statusMsg" style="margin-top:15px; text-align:center;"></div>
             </div>
         </div>
     </div>
@@ -528,18 +550,23 @@ function tambahKeTroli() {
     tutupPopUp();
 }
 
+const APPS_SCRIPT_ORDER_URL = "https://script.google.com/macros/s/AKfycbxWoTQJgdkxsrCDYUKvTBl1YaYqf-12MIUgCwozN8YXJpwkPrgAFz01IRai3ZG56nMHZw/exec";
+
 // === KEMASKINI TROLI ===
 function kemaskiniTroli() {
     const senarai = document.getElementById('cartItemsList');
     const jumlahEl = document.getElementById('jumlahItem');
+    const borang = document.getElementById('orderForm');
 
     jumlahEl.textContent = troli.length;
 
     if(troli.length === 0) {
         senarai.innerHTML = "<p class='empty-cart'>Troli anda masih kosong</p>";
+        borang.style.display = 'none';
         return;
     }
 
+    borang.style.display = 'block';
     let html = "";
     let jumlahHarga = 0;
 
@@ -563,6 +590,113 @@ function kemaskiniTroli() {
 
     html += `<div class="total-row"><strong>Jumlah: RM${jumlahHarga}.00</strong></div>`;
     senarai.innerHTML = html;
+}
+
+// === HANTAR PESANAN KE GOOGLE SHEETS ===
+async function hantarPesanan() {
+    const nama = document.getElementById('namaPelanggan').value.trim();
+    const telefon = document.getElementById('telefonPelanggan').value.trim();
+    const alamat = document.getElementById('alamatPelanggan').value.trim();
+    const nota = document.getElementById('notaPelanggan').value.trim();
+    const status = document.getElementById('statusMsg');
+
+    // Semak borang
+    if(!nama || !telefon || !alamat) {
+        status.innerHTML = `<p style="color:#8b3b25">⚠️ Sila isi semua maklumat wajib!</p>`;
+        return;
+    }
+
+    status.innerHTML = `<p style="color:#405035">⏳ Sedang menghantar pesanan...</p>`;
+
+    // Kira jumlah
+    let jumlahHarga = troli.reduce((sum, item) => sum + (item.harga * item.kuantiti), 0);
+
+    const pesanan = {
+        nama: nama,
+        telefon: telefon,
+        alamat: alamat,
+        nota: nota,
+        items: troli,
+        jumlahHarga: jumlahHarga
+    };
+
+    try {
+        const response = await fetch(APPS_SCRIPT_ORDER_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(pesanan)
+        });
+
+        status.innerHTML = `<p style="color:#407040; font-weight:bold;">✅ Terima Kasih! Pesanan Berjaya Dihantar!</p><p style="color:#555; font-size:14px;">Kami akan hubungi anda secepat mungkin.</p>`;
+        
+        // Kosongkan troli & borang
+        troli = [];
+        kemaskiniTroli();
+        document.getElementById('namaPelanggan').value = '';
+        document.getElementById('telefonPelanggan').value = '';
+        document.getElementById('alamatPelanggan').value = '';
+        document.getElementById('notaPelanggan').value = '';
+        
+        // Tutup troli selepas 4 saat
+        setTimeout(() => tutupCart(), 4000);
+
+    } catch (error) {
+        status.innerHTML = `<p style="color:#8b3b25">❌ Ralat: ${error.message}</p>`;
+    }
+}
+// === HANTAR PESANAN KE GOOGLE SHEETS ===
+async function hantarPesanan() {
+    const nama = document.getElementById('namaPelanggan').value.trim();
+    const telefon = document.getElementById('telefonPelanggan').value.trim();
+    const alamat = document.getElementById('alamatPelanggan').value.trim();
+    const nota = document.getElementById('notaPelanggan').value.trim();
+    const status = document.getElementById('statusMsg');
+
+    // Semak borang
+    if(!nama || !telefon || !alamat) {
+        status.innerHTML = `<p style="color:#8b3b25">⚠️ Sila isi semua maklumat wajib!</p>`;
+        return;
+    }
+
+    status.innerHTML = `<p style="color:#405035">⏳ Sedang menghantar pesanan...</p>`;
+
+    // Kira jumlah
+    let jumlahHarga = troli.reduce((sum, item) => sum + (item.harga * item.kuantiti), 0);
+
+    const pesanan = {
+        nama: nama,
+        telefon: telefon,
+        alamat: alamat,
+        nota: nota,
+        items: troli,
+        jumlahHarga: jumlahHarga
+    };
+
+    try {
+        const response = await fetch(APPS_SCRIPT_ORDER_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(pesanan)
+        });
+
+        status.innerHTML = `<p style="color:#407040; font-weight:bold;">✅ Terima Kasih! Pesanan Berjaya Dihantar!</p><p style="color:#555; font-size:14px;">Kami akan hubungi anda secepat mungkin.</p>`;
+        
+        // Kosongkan troli & borang
+        troli = [];
+        kemaskiniTroli();
+        document.getElementById('namaPelanggan').value = '';
+        document.getElementById('telefonPelanggan').value = '';
+        document.getElementById('alamatPelanggan').value = '';
+        document.getElementById('notaPelanggan').value = '';
+        
+        // Tutup troli selepas 4 saat
+        setTimeout(() => tutupCart(), 4000);
+
+    } catch (error) {
+        status.innerHTML = `<p style="color:#8b3b25">❌ Ralat: ${error.message}</p>`;
+    }
 }
 
 // === KUANTITI & BUANG ===
