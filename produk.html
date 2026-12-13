@@ -642,10 +642,8 @@ async function hantarPesanan() {
 
 } catch (error) {
     status.innerHTML = `<p style="color:#8b3b25">❌ Ralat: ${error.message}</p>`;
-}document.getElementById('namaPelanggan').value = '';
-        document.getElementById('telefonPelanggan').value = '';
-        document.getElementById('alamatPelanggan').value = '';
-        document.getElementById('notaPelanggan').value = '';
+}
+}
         
         // Tutup troli selepas 4 saat
         setTimeout(() => tutupCart(), 4000);
