@@ -365,4 +365,23 @@
                 <div class="cart-items" id="cartItemsList">
                     <p class="empty-cart">Troli anda masih kosong</p>
                 </div>
+                
+                <!-- 🎵 LAGU RAYA -->
+    <audio loop id="bg-music">
+        <source src="laguraya-mp3.mp3" type="audio/mpeg">
+        Pelayar anda tidak menyokong audio.
+    
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            const audio = document.getElementById('bg-music');
+            document.addEventListener('click', function mainOnClick() {
+                audio.play();
+                document.removeEventListener('click', mainOnClick);
+            });
+        });
+    </script>
+
+</body>
+</html>
                
