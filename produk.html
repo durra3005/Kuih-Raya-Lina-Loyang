@@ -419,12 +419,13 @@
         });
     </script>
 
-    <!-- 🛒 KOD TROLI + KUANTITI (+ / -) -->
-    <script>
+  <script>
+// === PEMBOLEHUBAH UTAMA ===
 let produkSemasa;
 let gambarSemasa = 0;
 let troli = [];
 
+// === BUKA POP-UP PRODUK ===
 function bukaPopUp(nama, harga, senaraiGambar, penerangan) {
     produkSemasa = {
         nama: nama,
@@ -438,72 +439,65 @@ function bukaPopUp(nama, harga, senaraiGambar, penerangan) {
     document.getElementById('peneranganPopUp').innerHTML = penerangan;
     document.getElementById('hargaPopUp').textContent = "RM" + harga + ".00";
     document.getElementById('gambarPopUp').src = senaraiGambar[0];
-
-    if(nama === "Set Rahmah") {
-        document.getElementById('peneranganPopUp').innerHTML = penerangan + 
-        "<br><br><strong>Pilih Combo:</strong><br>" +
-        "<input type='radio' name='comboRahmah' id='c1' value='Mazola + Semperit'>" +
-        "<label for='c1'>1. Mazola + Semperit</label><br>" +
-        "<input type='radio' name='comboRahmah' id='c2' value='Mazola + Brownies'>" +
-        "<label for='c2'>2. Mazola + Brownies</label><br>" +
-        "<input type='radio' name='comboRahmah' id='c3' value='Semperit + Brownies'>" +
-        "<label for='c3'>3. Semperit + Brownies</label>";
-    }
-
     document.getElementById('popUpKuih').style.display = 'flex';
 }
 
+// === TUTUP POP-UP (FUNGSI PANGKAH ×) ===
+function tutupPopUp() {
+    document.getElementById('popUpKuih').style.display = 'none';
+}
+
+// === GAMBAR SEBELUM / SETERUSNYA ===
 function gambarSebelum() {
     gambarSemasa--;
     if(gambarSemasa < 0) gambarSemasa = produkSemasa.gambar.length - 1;
     document.getElementById('gambarPopUp').src = produkSemasa.gambar[gambarSemasa];
 }
-
 function gambarSeterusnya() {
     gambarSemasa++;
     if(gambarSemasa >= produkSemasa.gambar.length) gambarSemasa = 0;
     document.getElementById('gambarPopUp').src = produkSemasa.gambar[gambarSemasa];
 }
 
-function tutupPopUp() {
-    document.getElementById('popUpKuih').style.display = 'none';
-}
-
+// === TAMBAH KE TROLI ===
 function tambahKeTroli() {
     if(!produkSemasa) return;
-    
+
+    // Kalau Set Rahmah, mesti pilih combo dulu
     if(produkSemasa.nama === "Set Rahmah") {
-        const pilihanCombo = document.querySelector('input[name="comboRahmah"]:checked');
-        if(!pilihanCombo) {
-            alert("⚠️ Sila pilih combo Set Rahmah terlebih dahulu!");
+        const pilihan = document.querySelector('input[name="comboRahmah"]:checked');
+        if(!pilihan) {
+            alert("⚠️ Sila pilih combo dahulu!");
             return;
         }
-        produkSemasa.pilihan = pilihanCombo.value;
+        produkSemasa.pilihan = pilihan.value;
     }
 
-    let sudahAda = false;
+    // Semak dah ada ke dalam troli
+    let dahAda = false;
     for(let i = 0; i < troli.length; i++) {
         if(troli[i].nama === produkSemasa.nama && troli[i].combo === (produkSemasa.pilihan || "")) {
             troli[i].kuantiti++;
-            sudahAda = true;
+            dahAda = true;
             break;
         }
     }
 
-    if(!sudahAda) {
-        const item = {
+    // Kalau belum ada, tambah baru
+    if(!dahAda) {
+        troli.push({
             nama: produkSemasa.nama,
             harga: produkSemasa.harga,
             combo: produkSemasa.pilihan || "",
             kuantiti: 1
-        };
-        troli.push(item);
+        });
     }
 
     kemaskiniTroli();
     tutupPopUp();
 }
 
+// === KEMASKINI SENARAI TROLI ===
 function kemaskiniTroli() {
     const senarai = document.getElementById('cartItemsList');
 
@@ -514,32 +508,33 @@ function kemaskiniTroli() {
 
     let html = "";
     let jumlahHarga = 0;
+
     troli.forEach((item, indeks) => {
         jumlahHarga += item.harga * item.kuantiti;
-        html +=
-        "<div class='cart-item'>" +
-            "<div class='item-info'>" +
-                "<div class='item-name'>" + item.nama + "</div>" +
-                (item.combo ? "<small>📌 Combo: " + item.combo + "</small>" : "") +
-            "</div>" +
-            "<div class='item-price'>RM" + (item.harga * item.kuantiti) + ".00</div>" +
-            "<div style='display:flex; gap:8px; align-items:center;'>" +
-                "<button onclick='kurangkanKuantiti(" + indeks + ")' class='qty-btn'>-</button>" +
-                "<span>" + item.kuantiti + "</span>" +
-                "<button onclick='tambahkanKuantiti(" + indeks + ")' class='qty-btn'>+</button>" +
-            "</div>" +
-        "</div>";
+        html += `
+        <div class="cart-item">
+            <div class="item-info">
+                <div class="item-name">${item.nama}</div>
+                ${item.combo ? `<small>📌 Combo: ${item.combo}</small>` : ""}
+            </div>
+            <div class="item-price">RM${item.harga * item.kuantiti}.00</div>
+            <div class="qty-controls">
+                <button onclick="kurangkanKuantiti(${indeks})" class="qty-btn">-</button>
+                <span class="qty-num">${item.kuantiti}</span>
+                <button onclick="tambahkanKuantiti(${indeks})" class="qty-btn">+</button>
+            </div>
+        </div>`;
     });
 
-    html += "<div class='total-row'>Jumlah: RM" + jumlahHarga + ".00</div>";
+    html += `<div class="total-row"><strong>Jumlah: RM${jumlahHarga}.00</strong></div>`;
     senarai.innerHTML = html;
 }
 
+// === KUANTITI: TAMBAH / KURANG / BUANG ===
 function tambahkanKuantiti(indeks) {
     troli[indeks].kuantiti++;
     kemaskiniTroli();
 }
-
 function kurangkanKuantiti(indeks) {
     troli[indeks].kuantiti--;
     if(troli[indeks].kuantiti <= 0) {
