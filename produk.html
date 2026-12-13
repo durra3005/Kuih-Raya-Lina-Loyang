@@ -621,32 +621,24 @@ async function hantarPesanan() {
     };
 
     try {
-    const response = await fetch(APPS_SCRIPT_ORDER_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(pesanan)
-    });
+        const response = await fetch(APPS_SCRIPT_ORDER_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(pesanan)
+        });
 
-    status.innerHTML = `<p style="color:#407040; font-weight:bold;">✅ Terima Kasih! Pesanan Berjaya Dihantar!</p>`;
+        status.innerHTML = `<p style="color:#407040; font-weight:bold;">✅ Terima Kasih! Pesanan Berjaya Dihantar!</p>`;
 
-    setTimeout(() => {
-        troli = [];
-        kemaskiniTroli();
-        document.getElementById('namaPelanggan').value = '';
-        document.getElementById('telefonPelanggan').value = '';
-        document.getElementById('alamatPelanggan').value = '';
-        document.getElementById('notaPelanggan').value = '';
-        tutupCart();
-    }, 4000);
-
-} catch (error) {
-    status.innerHTML = `<p style="color:#8b3b25">❌ Ralat: ${error.message}</p>`;
-}
-}
-        
-        // Tutup troli selepas 4 saat
-        setTimeout(() => tutupCart(), 4000);
+        setTimeout(() => {
+            troli = [];
+            kemaskiniTroli();
+            document.getElementById('namaPelanggan').value = '';
+            document.getElementById('telefonPelanggan').value = '';
+            document.getElementById('alamatPelanggan').value = '';
+            document.getElementById('notaPelanggan').value = '';
+            tutupCart();
+        }, 4000);
 
     } catch (error) {
         status.innerHTML = `<p style="color:#8b3b25">❌ Ralat: ${error.message}</p>`;
