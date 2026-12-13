@@ -624,14 +624,59 @@ async function hantarPesanan() {
     // Kira jumlah
     let jumlahHarga = troli.reduce((sum, item) => sum + (item.harga * item.kuantiti), 0);
 
-    const pesanan = {
-        nama: nama,
-        telefon: telefon,
-        alamat: alamat,
-        nota: nota,
-        items: troli,
-        jumlahHarga: jumlahHarga
-    };
+    // === Kira kuantiti untuk Set Rahmah ===
+let kuantitiBrowniesKecik = 0;
+let kuantitiMazolaKecik = 0;
+let kuantitiSemperitKecik = 0;
+
+// === Kira kuantiti untuk kuih biasa ===
+let kuantitiTartNenas = 0;
+let kuantitiKuihSuji = 0;
+let kuantitiBiskutMazola = 0;
+let kuantitiBrownies = 0;
+let kuantitiBiskutSemperit = 0;
+let kuantitiBiskutBlackout = 0;
+
+troli.forEach(item => {
+    if(item.nama === "Set Rahmah") {
+        if(item.combo === "Brownies + Mazola") {
+            kuantitiBrowniesKecik += item.kuantiti;
+            kuantitiMazolaKecik += item.kuantiti;
+        }
+        if(item.combo === "Brownies + Semperit") {
+            kuantitiBrowniesKecik += item.kuantiti;
+            kuantitiSemperitKecik += item.kuantiti;
+        }
+        if(item.combo === "Mazola + Semperit") {
+            kuantitiMazolaKecik += item.kuantiti;
+            kuantitiSemperitKecik += item.kuantiti;
+        }
+    } else {
+        if(item.nama === "Tart Nenas") kuantitiTartNenas += item.kuantiti;
+        if(item.nama === "Kuih Suji") kuantitiKuihSuji += item.kuantiti;
+        if(item.nama === "Biskut Mazola") kuantitiBiskutMazola += item.kuantiti;
+        if(item.nama === "Brownies") kuantitiBrownies += item.kuantiti;
+        if(item.nama === "Biskut Semperit") kuantitiBiskutSemperit += item.kuantiti;
+        if(item.nama === "Biskut Blackout") kuantitiBiskutBlackout += item.kuantiti;
+    }
+});
+
+const pesanan = {
+    nama: nama,
+    telefon: telefon,
+    alamat: alamat,
+    nota: nota,
+    tartNenas: kuantitiTartNenas,
+    kuihSuji: kuantitiKuihSuji,
+    biskutMazola: kuantitiBiskutMazola,
+    brownies: kuantitiBrownies,
+    biskutSemperit: kuantitiBiskutSemperit,
+    biskutBlackout: kuantitiBiskutBlackout,
+    browniesKecik: kuantitiBrowniesKecik,
+    mazolaKecik: kuantitiMazolaKecik,
+    semperitKecik: kuantitiSemperitKecik,
+    jumlahHarga: jumlahHarga
+};
 
     try {
         const response = await fetch(APPS_SCRIPT_ORDER_URL, {
