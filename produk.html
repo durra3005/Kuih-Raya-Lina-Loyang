@@ -403,7 +403,7 @@
                     <p class="empty-cart">Troli anda masih kosong</p>
                 </div>
                 
-                <!-- 🎵 LAGU RAYA -->
+                   <!-- 🎵 LAGU RAYA (BIARKAN SATU SAHAJA!) -->
     <audio loop id="bg-music">
         <source src="laguraya-mp3.mp3" type="audio/mpeg">
         Pelayar anda tidak menyokong audio.
@@ -418,18 +418,8 @@
             });
         });
     </script>
-        <!-- 🎵 Kod Lagu Raya awak (biarkan macam biasa) -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function(){
-            const audio = document.getElementById('bg-music');
-            document.addEventListener('click', function mainOnClick() {
-                audio.play();
-                document.removeEventListener('click', mainOnClick);
-            });
-        });
-    </script>
 
-    <!-- 🛒 TAMPAL KOD TROLI BARU DI SINI → BAWAH KOD LAGU RAYA -->
+    <!-- 🛒 KOD TROLI + KUANTITI (+ / -) -->
     <script>
 let produkSemasa;
 let gambarSemasa = 0;
@@ -451,13 +441,13 @@ function bukaPopUp(nama, harga, senaraiGambar, penerangan) {
 
     if(nama === "Set Rahmah") {
         document.getElementById('peneranganPopUp').innerHTML = penerangan + 
-        `<br><br><strong>Pilih Combo:</strong><br>
-        <input type="radio" name="comboRahmah" id="c1" value="Mazola + Semperit">
-        <label for="c1">1. Mazola + Semperit</label><br>
-        <input type="radio" name="comboRahmah" id="c2" value="Mazola + Brownies">
-        <label for="c2">2. Mazola + Brownies</label><br>
-        <input type="radio" name="comboRahmah" id="c3" value="Semperit + Brownies">
-        <label for="c3">3. Semperit + Brownies</label>`;
+        "<br><br><strong>Pilih Combo:</strong><br>" +
+        "<input type='radio' name='comboRahmah' id='c1' value='Mazola + Semperit'>" +
+        "<label for='c1'>1. Mazola + Semperit</label><br>" +
+        "<input type='radio' name='comboRahmah' id='c2' value='Mazola + Brownies'>" +
+        "<label for='c2'>2. Mazola + Brownies</label><br>" +
+        "<input type='radio' name='comboRahmah' id='c3' value='Semperit + Brownies'>" +
+        "<label for='c3'>3. Semperit + Brownies</label>";
     }
 
     document.getElementById('popUpKuih').style.display = 'flex';
@@ -480,6 +470,8 @@ function tutupPopUp() {
 }
 
 function tambahKeTroli() {
+    if(!produkSemasa) return;
+    
     if(produkSemasa.nama === "Set Rahmah") {
         const pilihanCombo = document.querySelector('input[name="comboRahmah"]:checked');
         if(!pilihanCombo) {
@@ -489,13 +481,25 @@ function tambahKeTroli() {
         produkSemasa.pilihan = pilihanCombo.value;
     }
 
-    const item = {
-        nama: produkSemasa.nama,
-        harga: produkSemasa.harga,
-        combo: produkSemasa.pilihan || ""
-    };
+    let sudahAda = false;
+    for(let i = 0; i < troli.length; i++) {
+        if(troli[i].nama === produkSemasa.nama && troli[i].combo === (produkSemasa.pilihan || "")) {
+            troli[i].kuantiti++;
+            sudahAda = true;
+            break;
+        }
+    }
 
-    troli.push(item);
+    if(!sudahAda) {
+        const item = {
+            nama: produkSemasa.nama,
+            harga: produkSemasa.harga,
+            combo: produkSemasa.pilihan || "",
+            kuantiti: 1
+        };
+        troli.push(item);
+    }
+
     kemaskiniTroli();
     tutupPopUp();
 }
@@ -504,34 +508,46 @@ function kemaskiniTroli() {
     const senarai = document.getElementById('cartItemsList');
 
     if(troli.length === 0) {
-        senarai.innerHTML = `<p class="empty-cart">Troli anda masih kosong</p>`;
+        senarai.innerHTML = "<p class='empty-cart'>Troli anda masih kosong</p>";
         return;
     }
 
     let html = "";
     let jumlahHarga = 0;
     troli.forEach((item, indeks) => {
-        jumlahHarga += item.harga;
-        html += `
-        <div class="cart-item">
-            <div class="item-info">
-                <div class="item-name">${item.nama}</div>
-                ${item.combo ? `<small>📌 Combo: ${item.combo}</small>` : ""}
-            </div>
-            <div class="item-price">RM${item.harga}.00</div>
-            <button onclick="buangItem(${indeks})" class="qty-btn">&times;</button>
-        </div>`;
+        jumlahHarga += item.harga * item.kuantiti;
+        html +=
+        "<div class='cart-item'>" +
+            "<div class='item-info'>" +
+                "<div class='item-name'>" + item.nama + "</div>" +
+                (item.combo ? "<small>📌 Combo: " + item.combo + "</small>" : "") +
+            "</div>" +
+            "<div class='item-price'>RM" + (item.harga * item.kuantiti) + ".00</div>" +
+            "<div style='display:flex; gap:8px; align-items:center;'>" +
+                "<button onclick='kurangkanKuantiti(" + indeks + ")' class='qty-btn'>-</button>" +
+                "<span>" + item.kuantiti + "</span>" +
+                "<button onclick='tambahkanKuantiti(" + indeks + ")' class='qty-btn'>+</button>" +
+            "</div>" +
+        "</div>";
     });
 
-    html += `<div class="total-row">Jumlah: RM${jumlahHarga}.00</div>`;
+    html += "<div class='total-row'>Jumlah: RM" + jumlahHarga + ".00</div>";
     senarai.innerHTML = html;
 }
 
-function buangItem(indeks) {
-    troli.splice(indeks, 1);
+function tambahkanKuantiti(indeks) {
+    troli[indeks].kuantiti++;
     kemaskiniTroli();
 }
-    </script>
+
+function kurangkanKuantiti(indeks) {
+    troli[indeks].kuantiti--;
+    if(troli[indeks].kuantiti <= 0) {
+        troli.splice(indeks, 1);
+    }
+    kemaskiniTroli();
+}
+</script>
 
 </body>
 </html>
