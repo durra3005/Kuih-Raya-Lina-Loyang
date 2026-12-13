@@ -119,7 +119,6 @@
             padding: 30px;
             margin: 20px 0;
             position: relative;
-}
         }
         .image-slider {
             position: relative;
@@ -159,6 +158,30 @@
             font-weight: bold;
             font-size: 22px;
         }
+        /* === PILIHAN COMBO === */
+        #pilihanCombo {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f3e4dc;
+            border-radius: 0;
+            display: none;
+        }
+        #pilihanCombo p {
+            font-weight: bold;
+            color: #405035;
+            margin-bottom: 10px;
+        }
+        #pilihanCombo label {
+            display: block;
+            margin: 10px 0;
+            cursor: pointer;
+            color: #4b3c32;
+            padding: 5px 0;
+        }
+        #pilihanCombo input[type="radio"] {
+            margin-right: 10px;
+            accent-color: #8b3b25;
+        }
         .add-cart {
             background: #405035;
             color: white;
@@ -171,10 +194,18 @@
             margin-top: 18px;
         }
         .close {
-            float: right;
-            font-size: 26px;
-            cursor: pointer;
-            color: #405035;
+            position: absolute !important;
+            top: 10px !important;
+            right: 15px !important;
+            font-size: 36px !important;
+            font-weight: bold !important;
+            cursor: pointer !important;
+            color: #222222 !important;
+            z-index: 99999 !important;
+            line-height: 1 !important;
+        }
+        .close:hover {
+            color: #8b3b25 !important;
         }
         .cart-page h2 {
             color: #405035;
@@ -268,29 +299,6 @@
             background: #c9b0a0;
             cursor: not-allowed;
         }
-        .success-msg {
-            text-align: center;
-            padding: 30px 10px;
-            display: none;
-        }
-        .success-msg h3 {
-            color: #407040;
-            font-size: 22px;
-            margin-bottom: 10px;
-        }
-        .success-msg p {
-            color: #605045;
-        }
-        .continue-btn {
-            background: #405035;
-            color: white;
-            border: none;
-            padding: 10px 25px;
-            border-radius: 0;
-            font-size: 15px;
-            cursor: pointer;
-            margin-top: 20px;
-        }
         .empty-cart {
             text-align: center;
             color: #908075;
@@ -304,27 +312,6 @@
                 font-size: 20px;
             }
         }
-        /* === PANGKAH TUTUP POP-UP === */
-.close {
-    position: absolute !important;
-    top: 10px !important;
-    right: 15px !important;
-    font-size: 36px !important;
-    font-weight: bold !important;
-    cursor: pointer !important;
-    color: #222222 !important;
-    z-index: 99999 !important;
-    line-height: 1 !important;
-    display: block !important;
-    visibility: visible !important;
-}
-.close:hover {
-    color: #8b3b25 !important;
-}
-
-.pop-up-content {
-    position: relative !important;
-}
     </style>
 </head>
 <body>
@@ -335,7 +322,7 @@
         <div class="tagline-bottom">Menghidang Rasa, Mengimbau Kenangan</div>
     </div>
 
-       <div class="kuih-container">
+    <div class="kuih-container">
         <!-- TART NENAS -->
         <div class="kuih-card" onclick="bukaPopUp('Tart Nenas', 30, 
             ['tartnenas1-bg.jpg','tartnenas2-bg.jpg','tartnenas3-bg.jpg'], 
@@ -348,7 +335,7 @@
         <!-- KUIH SUJI -->
         <div class="kuih-card" onclick="bukaPopUp('Kuih Suji', 20, 
             ['suji1-bg.jpg','suji2-bg.jpg','suji3-bg.jpg'], 
-            'Kuih suji yang rangup dan rasa lemak yang tersendiri,!')">
+            'Kuih suji yang rangup dan rasa lemak yang tersendiri!')">
             <img src="suji1-bg.jpg" alt="Kuih Suji">
             <h3>Kuih Suji</h3>
             <div class="harga">RM20.00</div>
@@ -356,7 +343,7 @@
 
         <!-- BISKUT MAZOLA -->
         <div class="kuih-card" onclick="bukaPopUp('Biskut Mazola', 20, 
-['mazola1-bg.jpg','mazola2-bg.jpg','mazola3-bg.jpg'], 
+            ['mazola1-bg.jpg','mazola2-bg.jpg','mazola3-bg.jpg'], 
             'Rasa Mazola klasik seperti zaman dulu-dulu, rangup dan penuh dengan keenakan kacang!')">
             <img src="mazola1-bg.jpg" alt="Biskut Mazola">
             <h3>Biskut Mazola</h3>
@@ -372,7 +359,7 @@
             <div class="harga">RM20.00</div>
         </div>
 
-        <!-- BISKUT DAHLIA -->
+        <!-- BISKUT SEMPERIT -->
         <div class="kuih-card" onclick="bukaPopUp('Biskut Semperit', 20, 
             ['semperit.1-bg.jpg','semperit2-bg.jpg','semperit3-bg.jpg'], 
             'Cantik berbentuk bunga, rangup bila digigit dan sedap dinikmati sampai tak sedar habis!')">
@@ -393,7 +380,7 @@
         <!-- SET RAHMAH - PILIHAN COMBO -->
         <div class="kuih-card" onclick="bukaPopUp('Set Rahmah', 15, 
             ['setrahmah.1-bg.jpg','setrahmah2-bg.jpg','setrahmah3-bg.jpg'], 
-            'Hanya RM15! Pilih combo: 1️⃣ Mazola + Semperit 2️⃣ Mazola + Brownies 3️⃣ Semperit + Brownies')">
+            'Hanya RM15! Pilih combo di bawah ⬇️')">
             <img src="setrahmah.1-bg.jpg" alt="Set Rahmah">
             <h3>Set Rahmah</h3>
             <div class="harga">RM15.00</div>
@@ -413,12 +400,30 @@
             </div>
             <h2 id="namaPopUp"></h2>
             <p class="desc" id="peneranganPopUp"></p>
+            
+            <!-- PILIHAN COMBO SET RAHMAH -->
+            <div id="pilihanCombo">
+                <p>Pilih Combo:</p>
+                <label>
+                    <input type="radio" name="comboRahmah" value="Mazola + Semperit">
+                    1️⃣ Mazola + Semperit
+                </label>
+                <label>
+                    <input type="radio" name="comboRahmah" value="Mazola + Brownies">
+                    2️⃣ Mazola + Brownies
+                </label>
+                <label>
+                    <input type="radio" name="comboRahmah" value="Semperit + Brownies">
+                    3️⃣ Semperit + Brownies
+                </label>
+            </div>
+            
             <div class="price-big" id="hargaPopUp"></div>
             <button class="add-cart" onclick="tambahKeTroli()">Tambah ke Troli</button>
         </div>
     </div>
 
-        <!-- SIDEBAR TROLI -->
+    <!-- SIDEBAR TROLI -->
     <div id="cartSidebar" class="pop-up" style="display:none;">
         <div class="pop-up-content cart-page" style="max-width: 420px; margin-left: auto; height: 100vh; overflow-y: auto; margin: 0;">
             <span class="close" onclick="tutupCart()">&times;</span>
@@ -442,9 +447,9 @@
                     <textarea id="alamatPelanggan"></textarea>
                 </div>
                 <div class="form-group">
-    <label>Tarikh Hantar</label>
-    <textarea id="notaPelanggan"></textarea>
-</div>
+                    <label>Tarikh Hantar / Nota</label>
+                    <textarea id="notaPelanggan"></textarea>
+                </div>
                 <button class="submit-order" onclick="hantarPesanan()">Hantar Pesanan</button>
                 <div id="statusMsg" style="margin-top:15px; text-align:center;"></div>
             </div>
