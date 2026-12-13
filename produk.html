@@ -418,6 +418,120 @@
             });
         });
     </script>
+        <!-- 🎵 Kod Lagu Raya awak (biarkan macam biasa) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            const audio = document.getElementById('bg-music');
+            document.addEventListener('click', function mainOnClick() {
+                audio.play();
+                document.removeEventListener('click', mainOnClick);
+            });
+        });
+    </script>
+
+    <!-- 🛒 TAMPAL KOD TROLI BARU DI SINI → BAWAH KOD LAGU RAYA -->
+    <script>
+let produkSemasa;
+let gambarSemasa = 0;
+let troli = [];
+
+function bukaPopUp(nama, harga, senaraiGambar, penerangan) {
+    produkSemasa = {
+        nama: nama,
+        harga: harga,
+        gambar: senaraiGambar,
+        penerangan: penerangan
+    };
+    gambarSemasa = 0;
+
+    document.getElementById('namaPopUp').textContent = nama;
+    document.getElementById('peneranganPopUp').innerHTML = penerangan;
+    document.getElementById('hargaPopUp').textContent = "RM" + harga + ".00";
+    document.getElementById('gambarPopUp').src = senaraiGambar[0];
+
+    if(nama === "Set Rahmah") {
+        document.getElementById('peneranganPopUp').innerHTML = penerangan + 
+        `<br><br><strong>Pilih Combo:</strong><br>
+        <input type="radio" name="comboRahmah" id="c1" value="Mazola + Semperit">
+        <label for="c1">1. Mazola + Semperit</label><br>
+        <input type="radio" name="comboRahmah" id="c2" value="Mazola + Brownies">
+        <label for="c2">2. Mazola + Brownies</label><br>
+        <input type="radio" name="comboRahmah" id="c3" value="Semperit + Brownies">
+        <label for="c3">3. Semperit + Brownies</label>`;
+    }
+
+    document.getElementById('popUpKuih').style.display = 'flex';
+}
+
+function gambarSebelum() {
+    gambarSemasa--;
+    if(gambarSemasa < 0) gambarSemasa = produkSemasa.gambar.length - 1;
+    document.getElementById('gambarPopUp').src = produkSemasa.gambar[gambarSemasa];
+}
+
+function gambarSeterusnya() {
+    gambarSemasa++;
+    if(gambarSemasa >= produkSemasa.gambar.length) gambarSemasa = 0;
+    document.getElementById('gambarPopUp').src = produkSemasa.gambar[gambarSemasa];
+}
+
+function tutupPopUp() {
+    document.getElementById('popUpKuih').style.display = 'none';
+}
+
+function tambahKeTroli() {
+    if(produkSemasa.nama === "Set Rahmah") {
+        const pilihanCombo = document.querySelector('input[name="comboRahmah"]:checked');
+        if(!pilihanCombo) {
+            alert("⚠️ Sila pilih combo Set Rahmah terlebih dahulu!");
+            return;
+        }
+        produkSemasa.pilihan = pilihanCombo.value;
+    }
+
+    const item = {
+        nama: produkSemasa.nama,
+        harga: produkSemasa.harga,
+        combo: produkSemasa.pilihan || ""
+    };
+
+    troli.push(item);
+    kemaskiniTroli();
+    tutupPopUp();
+}
+
+function kemaskiniTroli() {
+    const senarai = document.getElementById('cartItemsList');
+
+    if(troli.length === 0) {
+        senarai.innerHTML = `<p class="empty-cart">Troli anda masih kosong</p>`;
+        return;
+    }
+
+    let html = "";
+    let jumlahHarga = 0;
+    troli.forEach((item, indeks) => {
+        jumlahHarga += item.harga;
+        html += `
+        <div class="cart-item">
+            <div class="item-info">
+                <div class="item-name">${item.nama}</div>
+                ${item.combo ? `<small>📌 Combo: ${item.combo}</small>` : ""}
+            </div>
+            <div class="item-price">RM${item.harga}.00</div>
+            <button onclick="buangItem(${indeks})" class="qty-btn">&times;</button>
+        </div>`;
+    });
+
+    html += `<div class="total-row">Jumlah: RM${jumlahHarga}.00</div>`;
+    senarai.innerHTML = html;
+}
+
+function buangItem(indeks) {
+    troli.splice(indeks, 1);
+    kemaskiniTroli();
+}
+    </script>
 
 </body>
 </html>
