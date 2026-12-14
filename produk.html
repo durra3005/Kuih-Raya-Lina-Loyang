@@ -462,6 +462,15 @@
                     <label>Tarikh Hantar / Nota</label>
                     <textarea id="notaPelanggan"></textarea>
                 </div>
+                
+<div class="form-group">
+    <label>Kaedah Bayaran</label>
+    <select id="kaedahBayaran" style="width:100%; padding:12px; border:1px solid #d1c0b0; background:#fff9f5;">
+        <option value="sampaiDulu">🥰 Kuih sampai dulu, bayaran kemudian</option>
+    </select>
+</div>
+
+<button class="submit-order" onclick="hantarPesanan()">Hantar Pesanan</button>
                 <button class="submit-order" onclick="hantarPesanan()">Hantar Pesanan</button>
                 <div id="statusMsg" style="margin-top:15px; text-align:center;"></div>
             </div>
@@ -624,6 +633,7 @@ async function hantarPesanan() {
     const alamat = document.getElementById('alamatPelanggan').value.trim();
     const nota = document.getElementById('notaPelanggan').value.trim();
     const status = document.getElementById('statusMsg');
+    const kaedahBayaran = document.getElementById('kaedahBayaran').value;
 
     // Semak borang
     if(!nama || !telefon || !alamat) {
