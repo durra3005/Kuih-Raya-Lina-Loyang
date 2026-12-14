@@ -333,7 +333,7 @@
         </div>
 
         <!-- BISKUT SUJI -->
-        <div class="kuih-card" onclick="bukaPopUp('Kuih Suji', 20, 
+        <div class="kuih-card" onclick="bukaPopUp('Biskut Suji', 20, 
             ['suji1-bg.jpg','suji2-bg.jpg','suji3-bg.jpg'], 
             'Biskut suji yang rangup dan rasa lemak yang tersendiri!')">
             <img src="suji1-bg.jpg" alt="Biskut Suji">
@@ -377,12 +377,12 @@
             <div class="harga">RM20.00</div>
         </div>
 
-        <!-- SET RAHMAH - PILIHAN COMBO -->
-        <div class="kuih-card" onclick="bukaPopUp('Set Rahmah', 15, 
-            ['setrahmah.1-bg.jpg','setrahmah2-bg.jpg','setrahmah3-bg.jpg'], 
+        <!-- SEPASANG LEBARAN - PILIHAN COMBO -->
+        <div class="kuih-card" onclick="bukaPopUp('Sepasang Lebaran', 15, 
+            ['sepasanglebaran1-bg.jpg','sepasanglebaran2-bg.jpg','sepasanglebaran3-bg.jpg'], 
             'Hanya RM15! Pilih combo di bawah ⬇️')">
-            <img src="setrahmah.1-bg.jpg" alt="Set Rahmah">
-            <h3>Set Rahmah</h3>
+            <img src="sepasanglebaran1-bg.jpg" alt="Sepasang Lebaran">
+            <h3>Sepasang Lebaran</h3>
             <div class="harga">RM15.00</div>
         </div>
     </div>
@@ -401,7 +401,7 @@
             <h2 id="namaPopUp"></h2>
             <p class="desc" id="peneranganPopUp"></p>
             
-            <!-- PILIHAN COMBO SET RAHMAH -->
+            <!-- PILIHAN COMBO SEPASANG LEBARAN -->
          <div id="pilihanCombo">
     <p>Pilih Combo:</p>
     <label>
@@ -516,7 +516,7 @@ function bukaPopUp(nama, harga, senaraiGambar, penerangan) {
     document.getElementById('popUpKuih').style.display = 'flex';
     
     const pilihanCombo = document.getElementById('pilihanCombo');
-    if (nama === "Set Rahmah") {
+    if (nama === "Sepasang Lebaran") {
         pilihanCombo.style.display = 'block';
         document.querySelectorAll('input[name="comboRahmah"]').forEach(r => r.checked = false);
     } else {
@@ -545,7 +545,7 @@ function gambarSeterusnya() {
 function tambahKeTroli() {
     if(!produkSemasa) return;
 
-    if(produkSemasa.nama === "Set Rahmah") {
+    if(produkSemasa.nama === "Sepasang lebaran") {
         const pilihan = document.querySelector('input[name="comboRahmah"]:checked');
         if(!pilihan) {
             alert("⚠️ Sila pilih combo dahulu!");
@@ -636,7 +636,7 @@ async function hantarPesanan() {
     // Kira jumlah
     let jumlahHarga = troli.reduce((sum, item) => sum + (item.harga * item.kuantiti), 0);
 
-    // === Kira kuantiti untuk Set Rahmah ===
+    // === Kira kuantiti untuk Sepasang Lebaran ===
 let kuantitiBrowniesKecik = 0;
 let kuantitiMazolaKecik = 0;
 let kuantitiSemperitKecik = 0;
@@ -650,7 +650,7 @@ let kuantitiBiskutSemperit = 0;
 let kuantitiBiskutBlackout = 0;
 
 troli.forEach(item => {
-    if(item.nama === "Set Rahmah") {
+    if(item.nama === "Sepasang Lebaran") {
         if(item.combo === "Brownies + Mazola") {
             kuantitiBrowniesKecik += item.kuantiti;
             kuantitiMazolaKecik += item.kuantiti;
@@ -665,7 +665,7 @@ troli.forEach(item => {
         }
     } else {
         if(item.nama === "Tart Nenas") kuantitiTartNenas += item.kuantiti;
-        if(item.nama === "Kuih Suji") kuantitiKuihSuji += item.kuantiti;
+        if(item.nama === "Biskut Suji") kuantitiKuihSuji += item.kuantiti;
         if(item.nama === "Biskut Mazola") kuantitiBiskutMazola += item.kuantiti;
         if(item.nama === "Brownies") kuantitiBrownies += item.kuantiti;
         if(item.nama === "Biskut Semperit") kuantitiBiskutSemperit += item.kuantiti;
