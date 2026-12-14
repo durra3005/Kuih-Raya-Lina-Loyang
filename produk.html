@@ -377,12 +377,12 @@
             <div class="harga">RM20.00</div>
         </div>
 
-        <!-- SEPASANG LEBARAN - PILIHAN COMBO -->
-        <div class="kuih-card" onclick="bukaPopUp('Sepasang Lebaran', 15, 
-            ['sepasanglebaran1-bg.jpg','sepasanglebaran2-bg.jpg','sepasanglebaran3-bg.jpg'], 
+        <!-- SET RAHMAH - PILIHAN COMBO -->
+        <div class="kuih-card" onclick="bukaPopUp('Set Rahmah', 15, 
+            ['setrahmah1-bg.jpg','setrahmah2-bg.jpg','setrahmah3-bg.jpg'], 
             'Hanya RM15! Pilih combo di bawah ⬇️')">
-            <img src="sepasanglebaran1-bg.jpg" alt="Sepasang Lebaran">
-            <h3>Sepasang Lebaran</h3>
+            <img src="setrahmah1-bg.jpg" alt="Set Rahmah">
+            <h3>Set Rahmah</h3>
             <div class="harga">RM15.00</div>
         </div>
     </div>
@@ -401,7 +401,7 @@
             <h2 id="namaPopUp"></h2>
             <p class="desc" id="peneranganPopUp"></p>
             
-            <!-- PILIHAN COMBO SEPASANG LEBARAN -->
+            <!-- PILIHAN COMBO SET RAHMAH -->
          <div id="pilihanCombo">
     <p>Pilih Combo:</p>
     <label>
@@ -516,7 +516,7 @@ function bukaPopUp(nama, harga, senaraiGambar, penerangan) {
     document.getElementById('popUpKuih').style.display = 'flex';
     
     const pilihanCombo = document.getElementById('pilihanCombo');
-    if (nama === "Sepasang Lebaran") {
+    if (nama === "Set Rahmah") {
         pilihanCombo.style.display = 'block';
         document.querySelectorAll('input[name="comboRahmah"]').forEach(r => r.checked = false);
     } else {
@@ -545,7 +545,7 @@ function gambarSeterusnya() {
 function tambahKeTroli() {
     if(!produkSemasa) return;
 
-    if(produkSemasa.nama === "Sepasang lebaran") {
+    if(produkSemasa.nama === "Set Rahmah") {
         const pilihan = document.querySelector('input[name="comboRahmah"]:checked');
         if(!pilihan) {
             alert("⚠️ Sila pilih combo dahulu!");
@@ -636,7 +636,7 @@ async function hantarPesanan() {
     // Kira jumlah
     let jumlahHarga = troli.reduce((sum, item) => sum + (item.harga * item.kuantiti), 0);
 
-    // === Kira kuantiti untuk Sepasang Lebaran ===
+    // === Kira kuantiti untuk Set Rahmah ===
 let kuantitiBrowniesKecik = 0;
 let kuantitiMazolaKecik = 0;
 let kuantitiSemperitKecik = 0;
@@ -650,7 +650,7 @@ let kuantitiBiskutSemperit = 0;
 let kuantitiBiskutBlackout = 0;
 
 troli.forEach(item => {
-    if(item.nama === "Sepasang Lebaran") {
+    if(item.nama === "Set Rahmah") {
         if(item.combo === "Brownies + Mazola") {
             kuantitiBrowniesKecik += item.kuantiti;
             kuantitiMazolaKecik += item.kuantiti;
