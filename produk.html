@@ -464,11 +464,31 @@
                 </div>
                 
 <div class="form-group">
-    <label>Kaedah Bayaran</label>
-    <select id="kaedahBayaran" style="width:100%; padding:12px; border:1px solid #d1c0b0; background:#fff9f5;">
-        <option value="sampaiDulu"> Kuih sampai dulu, bayaran kemudian hihi🤭</option>
-    </select>
+    <div id="tajukBayaran" onclick="tukarBayaran()" style="width:100%; padding:12px; border:1px solid #d1c0b0; background:#fff9f5; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:15px;">
+        <span>Kaedah Pembayaran</span>
+        <span id="anakPanah">&#9660;</span>
+    </div>
+    <div id="pilihanBayaran" style="display:none; padding:12px; border:1px solid #d1c0b0; border-top:none; background:#fff9f5;">
+        <label style="display:flex; align-items:center; cursor:pointer; font-size:15px; color:#4b3c32;">
+            <input type="radio" name="bayaran" value="sampaiDulu" checked style="margin-right:10px; accent-color:#8b3b25;">
+            Kuih dapat, baru pembayaran dibuat hihi 🥰
+        </label>
+    </div>
 </div>
+
+<script>
+function tukarBayaran() {
+    const kotak = document.getElementById('pilihanBayaran');
+    const panah = document.getElementById('anakPanah');
+    if (kotak.style.display === 'none') {
+        kotak.style.display = 'block';
+        panah.innerHTML = '&#9650;';
+    } else {
+        kotak.style.display = 'none';
+        panah.innerHTML = '&#9660;';
+    }
+}
+</script>
 
 <button class="submit-order" onclick="hantarPesanan()">Hantar Pesanan</button>
                 <button class="submit-order" onclick="hantarPesanan()">Hantar Pesanan</button>
@@ -633,7 +653,7 @@ async function hantarPesanan() {
     const alamat = document.getElementById('alamatPelanggan').value.trim();
     const nota = document.getElementById('notaPelanggan').value.trim();
     const status = document.getElementById('statusMsg');
-    const kaedahBayaran = document.getElementById('kaedahBayaran').value;
+  
 
     // Semak borang
     if(!nama || !telefon || !alamat) {
