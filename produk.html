@@ -809,20 +809,21 @@ let kuantitiBiskutSemperit = 0;
 let kuantitiBiskutBlackout = 0;
 
 troli.forEach(item => {
-    const comboList = item.combo.split(" + ");
-comboList.forEach(namaKuih => {
-    if(namaKuih === "Brownies") kuantitiBrowniesKecik += item.kuantiti;
-    if(namaKuih === "Mazola") kuantitiMazolaKecik += item.kuantiti;
-    if(namaKuih === "Semperit") kuantitiSemperitKecik += item.kuantiti;
-    if(namaKuih === "Suji") {
-        if (typeof kuantitiSujiKecik === 'undefined') window.kuantitiSujiKecik = 0;
-        kuantitiSujiKecik += item.kuantiti;
-    }
-    if(namaKuih === "Blackout Cookies") {
-        if (typeof kuantitiBlackoutKecik === 'undefined') window.kuantitiBlackoutKecik = 0;
-        kuantitiBlackoutKecik += item.kuantiti;
-    }
-});
+    if(item.nama === "Set Rahmah" && item.combo) {
+        const comboList = item.combo.split(" + ");
+        comboList.forEach(namaKuih => {
+            if(namaKuih === "Brownies") kuantitiBrowniesKecik += item.kuantiti;
+            if(namaKuih === "Mazola") kuantitiMazolaKecik += item.kuantiti;
+            if(namaKuih === "Semperit") kuantitiSemperitKecik += item.kuantiti;
+            if(namaKuih === "Suji") {
+                if (typeof kuantitiSujiKecik === 'undefined') kuantitiSujiKecik = 0;
+                kuantitiSujiKecik += item.kuantiti;
+            }
+            if(namaKuih === "Blackout Cookies") {
+                if (typeof kuantitiBlackoutKecik === 'undefined') kuantitiBlackoutKecik = 0;
+                kuantitiBlackoutKecik += item.kuantiti;
+            }
+        });
     } else {
         if(item.nama === "Tart Nenas 916") kuantitiTartNenas += item.kuantiti;
         if(item.nama === "Biskut Suji") kuantitiKuihSuji += item.kuantiti;
