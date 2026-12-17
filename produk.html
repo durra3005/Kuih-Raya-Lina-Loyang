@@ -572,28 +572,98 @@ function tutupCart() {
 
 // === BUKA POP-UP PRODUK ===
 function bukaPopUp(nama, harga, senaraiGambar, penerangan) {
-    produkSemasa = {
-        nama: nama,
-        harga: harga,
-        gambar: senaraiGambar,
-        penerangan: penerangan
-    };
+    produkSemasa = { nama: nama, harga: harga, gambar: senaraiGambar, penerangan: penerangan };
     gambarSemasa = 0;
+    saizTerpilih = null;
+    hargaTerpilih = null;
 
     document.getElementById('namaPopUp').textContent = nama;
     document.getElementById('peneranganPopUp').innerHTML = penerangan;
-    document.getElementById('hargaPopUp').textContent = "RM" + harga + ".00";
     document.getElementById('gambarPopUp').src = senaraiGambar[0];
     document.getElementById('popUpKuih').style.display = 'flex';
     
-    const pilihanCombo = document.getElementById('pilihanCombo');
+    // Sembunyi semua dahulu
+    document.getElementById('hargaPilihanTart').style.display = 'none';
+    document.getElementById('hargaPilihanTart').textContent = 'Pilih saiz di bawah';
+    document.getElementById('hargaPopUp').style.display = 'block';
+    document.getElementById('hargaPopUp').textContent = "RM" + harga + ".00";
+    document.getElementById('pilihanSaizTart').style.display = 'none';
+    document.getElementById('pilihanCombo').style.display = 'none';
+    document.getElementById('btnTambahTroli').disabled = false;
+    document.getElementById('btnTambahTroli').textContent = 'Tambah ke Troli';
+    document.getElementById('btnTambahTroli').style.opacity = '1';
+    
+    // === KHUSUS TART NENAS 916 ===
+    if (nama === "Tart Nenas 916") {
+        document.getElementById('hargaPopUp').style.display = 'none';
+        document.getElementById('hargaPilihanTart').style.display = 'block';
+        document.getElementById('pilihanSaizTart').style.display = 'flex';
+        document.getElementById('btnTambahTroli').disabled = true;
+        document.getElementById('btnTambahTroli').textContent = 'Pilih saiz dahulu';
+        document.getElementById('btnTambahTroli').style.opacity = '0.5';
+        document.getElementById('btnSaizKecil').classList.remove('pilihan-aktif');
+        document.getElementById('btnSaizBesar').classList.remove('pilihan-aktif');
+    }
+    
+    // === KHUSUS SET RAHMAH ===
     if (nama === "Set Rahmah") {
-        pilihanCombo.style.display = 'block';
-        document.querySelectorAll('input[name="comboRahmah"]').forEach(r => r.checked = false);
-    } else {
-        pilihanCombo.style.display = 'none';
+        document.getElementById('hargaPopUp').textContent = "RM15.00";
+        document.getElementById('pilihanCombo').style.display = 'block';
+        document.getElementById('btnTambahTroli').disabled = true;
+        document.getElementById('btnTambahTroli').textContent = 'Pilih 2 kuih dahulu';
+        document.getElementById('btnTambahTroli').style.opacity = '0.5';
+        document.querySelectorAll('.combo-pilih').forEach(cb => cb.checked = false);
+        document.getElementById('notifPilihan').textContent = 'Dipilih: 0/2';
     }
 }
+
+// === PILIH SAIZ TART NENAS ===
+function pilihSaizTart(jenisSaiz, hargaDipaparkan) {
+    saizTerpilih = jenisSaiz;
+    hargaTerpilih = hargaDipaparkan;
+    
+    document.getElementById('hargaPilihanTart').textContent = "RM" + hargaDipaparkan + ".00";
+    
+    document.getElementById('btnSaizKecil').classList.remove('pilihan-aktif');
+    document.getElementById('btnSaizBesar').classList.remove('pilihan-aktif');
+    if (jenisSaiz === 'kecil') {
+        document.getElementById('btnSaizKecil').classList.add('pilihan-aktif');
+    } else {
+        document.getElementById('btnSaizBesar').classList.add('pilihan-aktif');
+    }
+    
+    document.getElementById('btnTambahTroli').disabled = false;
+    document.getElementById('btnTambahTroli').textContent = '✅ Tambah ke Troli';
+    document.getElementById('btnTambahTroli').style.opacity = '1';
+}
+
+// === SEMAK PILIHAN COMBO — WAJIB TEPAT 2 ===
+document.addEventListener('change', function(e) {
+    if (e.target.classList.contains('combo-pilih')) {
+        const yangDipilih = document.querySelectorAll('.combo-pilih:checked');
+        const butangTambah = document.getElementById('btnTambahTroli');
+        const notif = document.getElementById('notifPilihan');
+        
+        if (yangDipilih.length > 2) {
+            e.target.checked = false;
+            notif.textContent = '⚠️ HANYA BOLEH PILIH TEPAT 2 SAHAJA!';
+            notif.style.color = '#8b3b25';
+            return;
+        }
+        
+        if (yangDipilih.length === 2) {
+            butangTambah.disabled = false;
+            butangTambah.textContent = '✅ Tambah ke Troli';
+            notif.textContent = '✅ Sempurna! 2 kuih dipilih';
+            notif.style.color = '#407040';
+        } else {
+            butangTambah.disabled = true;
+            butangTambah.textContent = `Pilih 2 kuih (${yangDipilih.length}/2)`;
+            notif.textContent = `Dipilih: ${yangDipilih.length}/2 — Sila pilih 2 jenis kuih`;
+            notif.style.color = '#8b3b25';
+        }
+    }
+});
 
 // === TUTUP POP-UP PRODUK ===
 function tutupPopUp() {
@@ -616,18 +686,35 @@ function gambarSeterusnya() {
 function tambahKeTroli() {
     if(!produkSemasa) return;
 
-    if(produkSemasa.nama === "Set Rahmah") {
-        const pilihan = document.querySelector('input[name="comboRahmah"]:checked');
-        if(!pilihan) {
-            alert("⚠️ Sila pilih combo dahulu!");
+    let namaAkhir = produkSemasa.nama;
+    let hargaAkhir = produkSemasa.harga;
+    let comboPilihan = "";
+
+    // === KHUSUS TART NENAS ===
+    if (produkSemasa.nama === "Tart Nenas 916") {
+        if (!saizTerpilih || !hargaTerpilih) {
+            alert("⚠️ Sila pilih saiz dahulu!");
             return;
         }
-        produkSemasa.pilihan = pilihan.value;
+        namaAkhir = "Tart Nenas 916 (" + (saizTerpilih === 'kecil' ? "Saiz Kecil" : "Saiz Besar") + ")";
+        hargaAkhir = hargaTerpilih;
     }
 
+    // === KHUSUS SET RAHMAH ===
+    if (produkSemasa.nama === "Set Rahmah") {
+        const yangDipilih = Array.from(document.querySelectorAll('.combo-pilih:checked')).map(cb => cb.value);
+        if (yangDipilih.length !== 2) {
+            alert("⚠️ Sila pilih TEPAT 2 jenis kuih!");
+            return;
+        }
+        yangDipilih.sort();
+        comboPilihan = yangDipilih.join(" + ");
+    }
+
+    // === Masuk ke troli ===
     let dahAda = false;
     for(let i = 0; i < troli.length; i++) {
-        if(troli[i].nama === produkSemasa.nama && troli[i].combo === (produkSemasa.pilihan || "")) {
+        if(troli[i].nama === namaAkhir && troli[i].combo === comboPilihan) {
             troli[i].kuantiti++;
             dahAda = true;
             break;
@@ -635,9 +722,9 @@ function tambahKeTroli() {
     }
     if(!dahAda) {
         troli.push({
-            nama: produkSemasa.nama,
-            harga: produkSemasa.harga,
-            combo: produkSemasa.pilihan || "",
+            nama: namaAkhir,
+            harga: hargaAkhir,
+            combo: comboPilihan,
             kuantiti: 1
         });
     }
@@ -722,21 +809,22 @@ let kuantitiBiskutSemperit = 0;
 let kuantitiBiskutBlackout = 0;
 
 troli.forEach(item => {
-    if(item.nama === "Set Rahmah") {
-        if(item.combo === "Brownies + Mazola") {
-            kuantitiBrowniesKecik += item.kuantiti;
-            kuantitiMazolaKecik += item.kuantiti;
-        }
-        if(item.combo === "Brownies + Semperit") {
-            kuantitiBrowniesKecik += item.kuantiti;
-            kuantitiSemperitKecik += item.kuantiti;
-        }
-        if(item.combo === "Mazola + Semperit") {
-            kuantitiMazolaKecik += item.kuantiti;
-            kuantitiSemperitKecik += item.kuantiti;
-        }
+    const comboList = item.combo.split(" + ");
+comboList.forEach(namaKuih => {
+    if(namaKuih === "Brownies") kuantitiBrowniesKecik += item.kuantiti;
+    if(namaKuih === "Mazola") kuantitiMazolaKecik += item.kuantiti;
+    if(namaKuih === "Semperit") kuantitiSemperitKecik += item.kuantiti;
+    if(namaKuih === "Suji") {
+        if (typeof kuantitiSujiKecik === 'undefined') window.kuantitiSujiKecik = 0;
+        kuantitiSujiKecik += item.kuantiti;
+    }
+    if(namaKuih === "Blackout Cookies") {
+        if (typeof kuantitiBlackoutKecik === 'undefined') window.kuantitiBlackoutKecik = 0;
+        kuantitiBlackoutKecik += item.kuantiti;
+    }
+});
     } else {
-        if(item.nama === "Tart Nenas") kuantitiTartNenas += item.kuantiti;
+        if(item.nama === "Tart Nenas 916") kuantitiTartNenas += item.kuantiti;
         if(item.nama === "Biskut Suji") kuantitiKuihSuji += item.kuantiti;
         if(item.nama === "Biskut Mazola") kuantitiBiskutMazola += item.kuantiti;
         if(item.nama === "Brownies") kuantitiBrownies += item.kuantiti;
