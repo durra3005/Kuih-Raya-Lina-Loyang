@@ -8,12 +8,35 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;600&family=Playfair+Display:wght@700;900&family=Georgia&display=swap" rel="stylesheet">
+}
     
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            }
+            .saiz-btn {
+    flex: 1;
+    padding: 15px 10px;
+    border: 2px solid #d1c0b0;
+    background: #fff9f5;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: center;
+    color: #4b3c32;
+    border-radius: 4px;
+}
+.saiz-btn.pilihan-aktif {
+    border-color: #8b3b25;
+    background: #f3e4dc;
+    font-weight: bold;
+    transform: scale(1.02);
+}
+.saiz-btn:hover {
+    border-color: #8b3b25;
+}
         }
         body {
             background: #fbf0eb;
@@ -324,13 +347,13 @@
 
     <div class="kuih-container">
         <!-- TART NENAS -->
-        <div class="kuih-card" onclick="bukaPopUp('Tart Nenas', 30, 
-            ['tartnenas1-bg.jpg','tartnenas2-bg.jpg'], 
-            'Kuih klasik warisan 80-an, kian sukar ditemui, namun tetap mekar dalam nostalgia zaman dahulu\nSaiz besar: 32 biji (RM30)\nSaiz kecil: 11 biji (RM10)')">')">
-            <img src="tartnenas1-bg.jpg" alt="Tart Nenas">
-            <h3>Tart Nenas</h3>
-            <div class="harga">RM30.00</div>
-        </div>
+        <div class="kuih-card" onclick="bukaPopUp('Tart Nenas 916', null, 
+    ['tartnenas1-bg.jpg','tartnenas2-bg.jpg'], 
+    'Kuih klasik warisan 80-an, kian sukar ditemui, namun tetap mekar dalam nostalgia zaman dahulu')">
+    <img src="tartnenas1-bg.jpg" alt="Tart Nenas 916">
+    <h3>Tart Nenas 916</h3>
+    <div class="harga">RM10.00 — RM30.00</div>
+</div>
 
         <!-- BISKUT SUJI -->
         <div class="kuih-card" onclick="bukaPopUp('Biskut Suji', 20, 
@@ -430,8 +453,25 @@
     </label>
 </div>
             
-            <div class="price-big" id="hargaPopUp"></div>
-            <button class="add-cart" onclick="tambahKeTroli()">Tambah ke Troli</button>
+            <!-- HARGA KELUAR DI ATAS BILA PILIH SAIZ — STYLE TIKTOK! -->
+<div id="hargaPilihanTart" style="font-size:32px; font-weight:900; color:#8b3b25; text-align:center; margin:15px 0 5px 0; min-height:45px;">
+    Pilih saiz di bawah
+</div>
+
+<!-- BUTANG PILIHAN SAIZ -->
+<div style="display:flex; gap:15px; margin:20px 0;">
+    <button id="btnSaizKecil" class="saiz-btn" onclick="pilihSaizTart('kecil', 10)">
+        Saiz Kecil
+        <div style="font-weight:bold; font-size:18px; margin-top:5px;">RM10.00</div>
+    </button>
+    <button id="btnSaizBesar" class="saiz-btn" onclick="pilihSaizTart('besar', 30)">
+        Saiz Besar
+        <div style="font-weight:bold; font-size:18px; margin-top:5px;">RM30.00</div>
+    </button>
+</div>
+
+<div class="price-big" id="hargaPopUp" style="display:none;"></div>
+<button id="btnTambahTroli" class="add-cart" onclick="tambahKeTroli()" disabled style="opacity:0.5; cursor:not-allowed;">Pilih saiz dahulu</button>
         </div>
     </div>
 
