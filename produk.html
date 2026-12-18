@@ -644,9 +644,13 @@ function bukaPopUp(nama, harga, senaraiGambar, penerangan) {
     document.getElementById('hargaPopUp').textContent = "RM" + harga + ".00";
     document.getElementById('pilihanCombo').style.display = 'none';
     document.getElementById('btnTambahTroli').disabled = false;
-    document.getElementById('btnTambahTroli').textContent = 'Tambah ke Troli';
-    document.getElementById('btnTambahTroli').style.opacity = '1';
     
+document.getElementById('btnTambahTroli').textContent = 'Tambah ke Troli';
+
+document.getElementById('btnTambahTroli').style.opacity = '1';
+
+document.getElementById('btnTambahTroli').classList.remove('butang-aktif');
+
     // === KHUSUS TART NENAS 916 ===
     if (nama === "Tart Nenas 916") {
         document.getElementById('hargaPopUp').style.display = 'none';
@@ -687,10 +691,11 @@ function pilihSaizTart(jenisSaiz, hargaDipaparkan) {
     } else {
         document.getElementById('btnSaizBesar').classList.add('pilihan-aktif');
     }
-    
-    document.getElementById('btnTambahTroli').disabled = false;
-    document.getElementById('btnTambahTroli').textContent = 'Tambah ke Troli';
-    document.getElementById('btnTambahTroli').style.opacity = '1';
+       const butang = document.getElementById('btnTambahTroli');
+    butang.disabled = false;
+    butang.textContent = 'Tambah ke Troli';
+    butang.style.opacity = '1';
+    butang.classList.add('butang-aktif'); 
 }
 
 // === SEMAK PILIHAN COMBO — WAJIB TEPAT 2 ===
