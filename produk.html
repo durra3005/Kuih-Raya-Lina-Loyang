@@ -428,7 +428,7 @@
             
             <!-- PILIHAN COMBO SET RAHMAH -->
          <div id="pilihanCombo" style="margin:20px 0; padding:15px; background:#f3e4dc; border-radius:0; display:none;">
-    <p style="font-weight:bold; color:#405035; margin-bottom:15px; text-align:center;">Sila pilih 2 untuk combo</p>
+    <p style="font-weight:bold; color:#405035; margin-bottom:15px; text-align:center;">Sila pilih 2 jenis kuih untuk combo</p>
     
     <label style="display:flex; align-items:center; padding:10px; margin:6px 0; background:#fff9f5; border-radius:0; cursor:pointer;">
         <input type="checkbox" class="combo-pilih" value="Brownies" style="width:18px; height:18px; margin-right:12px; accent-color:#8b3b25;">
@@ -647,7 +647,7 @@ document.addEventListener('change', function(e) {
         
         if (yangDipilih.length > 2) {
             e.target.checked = false;
-            notif.textContent = '⚠️ HANYA BOLEH PILIH TEPAT 2 SAHAJA!';
+            notif.textContent = ' HANYA BOLEH PILIH 2 JENIS KUIH SAHAJA';
             notif.style.color = '#8b3b25';
             return;
         }
