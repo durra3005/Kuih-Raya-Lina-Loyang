@@ -337,7 +337,7 @@
             }
         }
 
-    /* === Notifikasi combo lengkap === */
+        /* === Notifikasi combo lengkap === */
     #notifPilihan {
         text-align:center; 
         margin-top:12px; 
@@ -345,12 +345,18 @@
         transition: all 0.3s ease;
     }
     #notifPilihan.lengkap {
-           color: #1a5e38;
+        color: #1a5e38;
         font-weight: bold;
     }
-    #pilihanCombo.combo-lengkap p,
-    #pilihanCombo.combo-lengkap label {
-        color: #ffffff !important;
+    /* Butang hijau pekat bila lengkap */
+    #btnTambahTroli {
+        transition: all 0.3s ease;
+    }
+    #btnTambahTroli:disabled {
+        background: #94a386;
+    }
+    #btnTambahTroli:enabled {
+        background: #405035;
     }
     
     </style>
