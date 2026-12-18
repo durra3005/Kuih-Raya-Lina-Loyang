@@ -582,12 +582,11 @@ function bukaPopUp(nama, harga, senaraiGambar, penerangan) {
     document.getElementById('gambarPopUp').src = senaraiGambar[0];
     document.getElementById('popUpKuih').style.display = 'flex';
     
-    // Sembunyi semua dahulu
+        // ✅ Sembunyi semua dahulu — untuk SEMUA kuih
     document.getElementById('hargaPilihanTart').style.display = 'none';
-    document.getElementById('hargaPilihanTart').textContent = 'Pilih saiz di bawah';
+    document.getElementById('pilihanSaizTart').style.display = 'none';  // ✅ sekarang ID dah wujud!
     document.getElementById('hargaPopUp').style.display = 'block';
     document.getElementById('hargaPopUp').textContent = "RM" + harga + ".00";
-    document.getElementById('pilihanSaizTart').style.display = 'none';
     document.getElementById('pilihanCombo').style.display = 'none';
     document.getElementById('btnTambahTroli').disabled = false;
     document.getElementById('btnTambahTroli').textContent = 'Tambah ke Troli';
