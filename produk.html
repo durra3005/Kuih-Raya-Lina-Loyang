@@ -336,6 +336,26 @@
                 font-size: 20px;
             }
         }
+
+    /* === Notifikasi combo lengkap === */
+    #notifPilihan {
+        text-align:center; 
+        margin-top:12px; 
+        font-size:14px;
+        transition: all 0.3s ease;
+    }
+    #notifPilihan.lengkap {
+        color: #405035;
+        font-weight: bold;
+    }
+    #pilihanCombo.combo-lengkap {
+        background: #405035 !important;
+    }
+    #pilihanCombo.combo-lengkap p,
+    #pilihanCombo.combo-lengkap label {
+        color: #ffffff !important;
+    }
+    
     </style>
 </head>
 <body>
@@ -431,24 +451,7 @@
     
     <label style="display:flex; align-items:center; padding:10px; margin:6px 0; background:#fff9f5; border-radius:0; cursor:pointer;">
         <input type="checkbox" class="combo-pilih" value="Brownies" style="width:18px; height:18px; margin-right:12px; accent-color:#8b3b25;">
-            /* === Notifikasi combo lengkap === */
-#notifPilihan {
-    text-align:center; 
-    margin-top:12px; 
-    font-size:14px;
-    transition: all 0.3s ease;
-}
-#notifPilihan.lengkap {
-    color: #405035;
-    font-weight: bold;
-}
-#pilihanCombo.combo-lengkap {
-    background: #405035 !important;
-}
-#pilihanCombo.combo-lengkap p,
-#pilihanCombo.combo-lengkap label {
-    color: #ffffff !important;
-}
+            
         Brownies
     </label>
     <label style="display:flex; align-items:center; padding:10px; margin:6px 0; background:#fff9f5; border-radius:0; cursor:pointer;">
