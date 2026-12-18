@@ -670,18 +670,20 @@ document.addEventListener('change', function(e) {
         }
         
         if (yangDipilih.length === 2) {
-            butangTambah.disabled = false;
-            butangTambah.textContent = ' Tambah ke Troli';
-            notif.textContent = 'Pilihan anda lengkap!';
-            notif.style.color = '#407040';
-        } else {
-            butangTambah.disabled = true;
-            butangTambah.textContent = `Pilih 2 kuih (${yangDipilih.length}/2)`;
-            notif.textContent = `Dipilih: ${yangDipilih.length}/2 — Sila pilih 2 jenis kuih`;
-            notif.style.color = '#8b3b25';
-        }
-    }
-});
+    butangTambah.disabled = false;
+    butangTambah.textContent = '✅ Tambah ke Troli';
+    notif.textContent = 'Pilihan anda lengkap!';
+    notif.classList.add('lengkap');
+    notif.style.color = '';
+    // Tukar kotak combo jadi hijau gelap & tulis putih
+    document.getElementById('pilihanCombo').classList.add('combo-lengkap');
+} else {
+    butangTambah.disabled = true;
+    butangTambah.textContent = `Pilih 2 kuih (${yangDipilih.length}/2)`;
+    notif.textContent = `Dipilih: ${yangDipilih.length}/2 — Sila pilih 2 jenis kuih`;
+    notif.classList.remove('lengkap');
+    document.getElementById('pilihanCombo').classList.remove('combo-lengkap');
+}
 
 // === TUTUP POP-UP PRODUK ===
 function tutupPopUp() {
