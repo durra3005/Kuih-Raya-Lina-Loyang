@@ -348,16 +348,19 @@
         color: #1a5e38;
         font-weight: bold;
     }
-    /* Butang hijau pekat bila lengkap */
-    #btnTambahTroli {
-        transition: all 0.3s ease;
-    }
-    #btnTambahTroli:disabled {
-        background: #94a386;
-    }
-    #btnTambahTroli:enabled {
-        background: #405035;
-    }
+    
+#btnTambahTroli {
+    transition: all 0.3s ease;
+}
+#btnTambahTroli:disabled {
+    background: #94a386; 
+    color: #ffffff;
+    opacity: 1;
+}
+#btnTambahTroli:enabled {
+    background: #405035;
+    color: #ffffff;
+}
     
     </style>
 </head>
@@ -681,8 +684,7 @@ document.addEventListener('change', function(e) {
     notif.textContent = 'Pilihan anda lengkap!';
     notif.classList.add('lengkap');
     notif.style.color = '';
-    // Tukar kotak combo jadi hijau gelap & tulis putih
-    document.getElementById('pilihanCombo').classList.add('combo-lengkap');
+    
 } else {
     butangTambah.disabled = true;
     butangTambah.textContent = `Pilih 2 kuih (${yangDipilih.length}/2)`;
