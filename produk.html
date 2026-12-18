@@ -795,43 +795,60 @@ async function hantarPesanan() {
     // Kira jumlah
     let jumlahHarga = troli.reduce((sum, item) => sum + (item.harga * item.kuantiti), 0);
 
-    // === Kira kuantiti untuk Set Rahmah ===
-let kuantitiBrowniesKecik = 0;
-let kuantitiMazolaKecik = 0;
-let kuantitiSemperitKecik = 0;
+    // === Kira kuantiti ===
+let tartKecik = 0;
+let tartBesar = 0;
+let suji = 0;
+let mazola = 0;
+let brownies = 0;
+let semperit = 0;
+let blackout = 0;
 
-// === Kira kuantiti untuk kuih biasa ===
-let kuantitiTartNenas = 0;
-let kuantitiKuihSuji = 0;
-let kuantitiBiskutMazola = 0;
-let kuantitiBrownies = 0;
-let kuantitiBiskutSemperit = 0;
-let kuantitiBiskutBlackout = 0;
+let sujiKecik = 0;
+let mazolaKecik = 0;
+let browniesKecik = 0;
+let semperitKecik = 0;
+let blackoutKecik = 0;
+let setRahmah = 0;
+
+let pesananTeks = "";
 
 troli.forEach(item => {
-    if(item.nama === "Set Rahmah" && item.combo) {
-        const comboList = item.combo.split(" + ");
-        comboList.forEach(namaKuih => {
-            if(namaKuih === "Brownies") kuantitiBrowniesKecik += item.kuantiti;
-            if(namaKuih === "Mazola") kuantitiMazolaKecik += item.kuantiti;
-            if(namaKuih === "Semperit") kuantitiSemperitKecik += item.kuantiti;
-            if(namaKuih === "Suji") {
-                if (typeof kuantitiSujiKecik === 'undefined') kuantitiSujiKecik = 0;
-                kuantitiSujiKecik += item.kuantiti;
-            }
-            if(namaKuih === "Blackout Cookies") {
-                if (typeof kuantitiBlackoutKecik === 'undefined') kuantitiBlackoutKecik = 0;
-                kuantitiBlackoutKecik += item.kuantiti;
-            }
-        });
-    } else {
-        if(item.nama === "Tart Nenas 916") kuantitiTartNenas += item.kuantiti;
-        if(item.nama === "Biskut Suji") kuantitiKuihSuji += item.kuantiti;
-        if(item.nama === "Biskut Mazola") kuantitiBiskutMazola += item.kuantiti;
-        if(item.nama === "Brownies") kuantitiBrownies += item.kuantiti;
-        if(item.nama === "Biskut Semperit") kuantitiBiskutSemperit += item.kuantiti;
-        if(item.nama === "Blackout cookies") kuantitiBiskutBlackout += item.kuantiti;
-    }
+  pesananTeks += `${item.nama} x${item.kuantiti}\n`;
+  
+  if(item.nama === "Tart Nenas 916 (Saiz Kecil)") {
+    tartKecik += item.kuantiti;
+  }
+  if(item.nama === "Tart Nenas 916 (Saiz Besar)") {
+    tartBesar += item.kuantiti;
+  }
+  if(item.nama === "Biskut Suji") {
+    suji += item.kuantiti;
+  }
+  if(item.nama === "Biskut Mazola") {
+    mazola += item.kuantiti;
+  }
+  if(item.nama === "Brownies") {
+    brownies += item.kuantiti;
+  }
+  if(item.nama === "Biskut Semperit") {
+    semperit += item.kuantiti;
+  }
+  if(item.nama === "Blackout Cookies") {
+    blackout += item.kuantiti;
+  }
+  
+  if(item.nama === "Set Rahmah" && item.combo) {
+    setRahmah += item.kuantiti;
+    const comboList = item.combo.split(" + ");
+    comboList.forEach(namaKuih => {
+      if(namaKuih === "Suji") sujiKecik += item.kuantiti;
+      if(namaKuih === "Mazola") mazolaKecik += item.kuantiti;
+      if(namaKuih === "Brownies") browniesKecik += item.kuantiti;
+      if(namaKuih === "Semperit") semperitKecik += item.kuantiti;
+      if(namaKuih === "Blackout Cookies") blackoutKecik += item.kuantiti;
+    });
+  }
 });
 
 const pesanan = {
@@ -839,16 +856,21 @@ const pesanan = {
     telefon: telefon,
     alamat: alamat,
     nota: nota,
-    tartNenas: kuantitiTartNenas,
-    kuihSuji: kuantitiKuihSuji,
-    biskutMazola: kuantitiBiskutMazola,
-    brownies: kuantitiBrownies,
-    biskutSemperit: kuantitiBiskutSemperit,
-    biskutBlackout: kuantitiBiskutBlackout,
-    browniesKecik: kuantitiBrowniesKecik,
-    mazolaKecik: kuantitiMazolaKecik,
-    semperitKecik: kuantitiSemperitKecik,
-    jumlahHarga: jumlahHarga
+    pesananTeks: pesananTeks,
+    jumlahHarga: jumlahHarga,
+    tartKecik: tartKecik,
+    tartBesar: tartBesar,
+    suji: suji,
+    mazola: mazola,
+    brownies: brownies,
+    semperit: semperit,
+    blackout: blackout,
+    sujiKecik: sujiKecik,
+    mazolaKecik: mazolaKecik,
+    browniesKecik: browniesKecik,
+    semperitKecik: semperitKecik,
+    blackoutKecik: blackoutKecik,
+    setRahmah: setRahmah
 };
 
     try {
