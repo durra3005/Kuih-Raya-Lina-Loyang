@@ -353,6 +353,7 @@
     transition: all 0.3s ease;
 }
 /* Butang asal — hijau cair */
+.add-cart,
 #btnTambahTroli {
     background: #94a386 !important;
     color: #ffffff !important;
@@ -367,15 +368,16 @@
     opacity: 1 !important;
 }
 
-/* Butang bila lengkap — hijau pekat */
-#btnTambahTroli.butang-aktif {
-    background: #405035 !important;
+/* Butang bila lengkap dipilih — hijau pekat */
+#btnTambahTroli.butang-aktif,
+.add-cart.butang-aktif {
+    background: #2F3D26 !important; /* hijau pekat gelap */
     color: #ffffff !important;
 }
 
 /* Notifikasi teks */
 #notifPilihan.lengkap {
-    color: #405035 !important;
+    color: #2F3D26 !important;
     font-weight: bold;
 }
     
