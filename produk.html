@@ -352,7 +352,6 @@
 #btnTambahTroli {
     transition: all 0.3s ease;
 }
-/* Butang asal — hijau cair */
 /* === KUIH BIASA (selain Set Rahmah) — HIJAU PEKAT SELALU === */
 .add-cart {
     background: #405035 !important;
@@ -369,18 +368,20 @@
 /* === KHUSUS SET RAHMAH SAHAJA === */
 #btnTambahTroli {
     transition: background 0.3s ease;
-}
-/* Belum lengkap pilih combo — hijau cair */
-#btnTambahTroli:disabled {
-    background: #94a386 !important;
+    background: #94a386 !important;  /* ← DEFAULT: hijau cair */
     color: #ffffff !important;
-    opacity: 1 !important;
-    cursor: not-allowed;
+    border: none;
+    padding: 13px;
+    width: 100%;
+    border-radius: 0;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 18px;
 }
-/* Dah lengkap pilih combo — hijau pekat */
+
+/* ✅ DAH PILIH 2 KUIH — HIJAU PEKAT! */
 #btnTambahTroli.butang-aktif {
     background: #405035 !important;
-    color: #ffffff !important;
 }
 
 /* Notifikasi teks */
