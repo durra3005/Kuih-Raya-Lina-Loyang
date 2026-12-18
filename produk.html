@@ -352,8 +352,9 @@
 #btnTambahTroli {
     transition: all 0.3s ease;
 }
-//* === KUIH BIASA (selain Set Rahmah) — HIJAU PEKAT SELALU === */
-.add-cart {
+/* === SEMUA KUIH BIASA & TART NENAS — HIJAU PEKAT === */
+.add-cart,
+#btnTambahTroli {
     background: #405035 !important;
     color: #ffffff !important;
     border: none;
@@ -365,18 +366,11 @@
     margin-top: 18px;
 }
 
-/* === KHUSUS SET RAHMAH SAHAJA === */
-#btnTambahTroli {
-    transition: background 0.3s ease;
-    background: #94a386 !important;  /* ← DEFAULT: hijau cair */
-    color: #ffffff !important;
-    border: none;
-    padding: 13px;
-    width: 100%;
-    border-radius: 0;
-    font-size: 17px;
-    cursor: pointer;
-    margin-top: 18px;
+/* === BILA DISABLED (BELUM PILIH) — SET RAHMAH SAHAJA === */
+#btnTambahTroli:disabled {
+    background: #94a386 !important;
+    opacity: 0.85 !important;
+    cursor: not-allowed;
 }
 
 /* ✅ DAH PILIH 2 KUIH — HIJAU PEKAT! */
