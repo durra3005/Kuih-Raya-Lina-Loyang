@@ -597,6 +597,8 @@ function bukaPopUp(nama, harga, senaraiGambar, penerangan) {
     if (nama === "Tart Nenas 916") {
         document.getElementById('hargaPopUp').style.display = 'none';
         document.getElementById('hargaPilihanTart').style.display = 'block';
+        
+document.getElementById('hargaPilihanTart').textContent = 'Pilih saiz di bawah';
         document.getElementById('pilihanSaizTart').style.display = 'flex';
         document.getElementById('btnTambahTroli').disabled = true;
         document.getElementById('btnTambahTroli').textContent = 'Pilih saiz dahulu';
