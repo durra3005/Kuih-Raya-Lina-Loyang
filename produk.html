@@ -662,12 +662,13 @@ function bukaPopUp(nama, harga, senaraiGambar, penerangan) {
     document.getElementById('gambarPopUp').src = senaraiGambar[0];
     document.getElementById('popUpKuih').style.display = 'flex';
     
-        // ✅ Sembunyi semua dahulu — untuk SEMUA kuih
-    document.getElementById('hargaPilihanTart').style.display = 'none';
-    document.getElementById('pilihanSaizTart').style.display = 'none';  // ✅ sekarang ID dah wujud!
-    document.getElementById('hargaPopUp').style.display = 'block';
-    document.getElementById('hargaPopUp').textContent = "RM" + harga + ".00";
-    document.getElementById('pilihanCombo').style.display = 'none';
+        // ✅ Sembunyi SEMUA dahulu
+document.getElementById('hargaPilihanTart').style.display = 'none';
+document.getElementById('pilihanSaizTart').style.display = 'none';
+document.getElementById('hargaPilihanRempeyek').style.display = 'none';   // ← TAMBAH
+document.getElementById('pilihanJenisRempeyek').style.display = 'none';     // ← TAMBAH
+document.getElementById('hargaPopUp').style.display = 'block';
+document.getElementById('pilihanCombo').style.display = 'none';
     document.getElementById('btnTambahTroli').disabled = false;
     
 document.getElementById('btnTambahTroli').textContent = 'Tambah ke Troli';
