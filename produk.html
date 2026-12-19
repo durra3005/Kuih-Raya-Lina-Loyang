@@ -455,6 +455,15 @@
             <div class="harga">RM20.00</div>
         </div>
 
+        <!-- REMPEYEK -->
+        <div class="kuih-card" onclick="bukaPopUp('Rempeyek', null, 
+            ['rempeyek1-bg.jpg','rempeyek2-bg.jpg'], 
+            'Rempeyek rangup! Pilih jenis: Kacang Tanah atau Kacang Hijau')">
+            <img src="rempeyek1-bg.jpg" alt="Rempeyek">
+            <h3>Rempeyek</h3>
+            <div class="harga">RM15.00</div>
+        </div>
+        
         <!-- SET RAHMAH - PILIHAN COMBO -->
         <div class="kuih-card" onclick="bukaPopUp('Set Rahmah', 15, 
             ['setrahmah1-bg.jpg','setrahmah2-bg.jpg'], 
@@ -530,6 +539,22 @@
 <button id="btnTambahTroli" class="add-cart" onclick="tambahKeTroli()" disabled>Pilih saiz dahulu</button>
         </div>
     </div>
+    
+    <!-- HARGA PILIHAN JENIS REMPEYEK -->
+<div id="hargaPilihanRempeyek" style="font-size:32px; font-weight:900; color:#8b3b25; text-align:center; margin:15px 0 5px 0; min-height:45px; display:none;">
+</div>
+
+<!-- BUTANG PILIHAN JENIS REMPEYEK -->
+<div id="pilihanJenisRempeyek" style="display:flex; gap:15px; margin:20px 0; display:none;">
+    <button id="btnRempeyekKacangTanah" class="saiz-btn" onclick="pilihJenisRempeyek('kacangTanah', 15)">
+        Kacang Tanah
+        <div style="font-weight:bold; font-size:18px; margin-top:5px;">RM15.00</div>
+    </button>
+    <button id="btnRempeyekKacangHijau" class="saiz-btn" onclick="pilihJenisRempeyek('kacangHijau', 15)">
+        Kacang Hijau
+        <div style="font-weight:bold; font-size:18px; margin-top:5px;">RM15.00</div>
+    </button>
+</div>
 
     <!-- SIDEBAR TROLI -->
     <div id="cartSidebar" class="pop-up" style="display:none;">
@@ -675,6 +700,17 @@ document.getElementById('hargaPilihanTart').textContent = 'Pilih saiz di bawah';
         document.querySelectorAll('.combo-pilih').forEach(cb => cb.checked = false);
         document.getElementById('notifPilihan').textContent = 'Dipilih: 0/2';
     }
+        // === KHUSUS REMPEYEK ===
+    if (nama === "Rempeyek") {
+        document.getElementById('hargaPopUp').style.display = 'none';
+        document.getElementById('hargaPilihanRempeyek').style.display = 'block';
+        document.getElementById('pilihanJenisRempeyek').style.display = 'flex';
+        document.getElementById('btnTambahTroli').disabled = true;
+        document.getElementById('btnTambahTroli').textContent = 'Pilih jenis dahulu';
+        document.getElementById('btnTambahTroli').style.opacity = '0.5';
+        document.getElementById('btnRempeyekKacangTanah').classList.remove('pilihan-aktif');
+        document.getElementById('btnRempeyekKacangHijau').classList.remove('pilihan-aktif');
+    }
 }
 
 // === PILIH SAIZ TART NENAS ===
@@ -690,6 +726,26 @@ function pilihSaizTart(jenisSaiz, hargaDipaparkan) {
         document.getElementById('btnSaizKecil').classList.add('pilihan-aktif');
     } else {
         document.getElementById('btnSaizBesar').classList.add('pilihan-aktif');
+    }
+       const butang = document.getElementById('btnTambahTroli');
+    butang.disabled = false;
+    butang.textContent = 'Tambah ke Troli';
+    butang.style.opacity = '1';
+    butang.classList.add('butang-aktif'); 
+}
+// === PILIH JENIS REMPEYEK ===
+function pilihJenisRempeyek(jenisRempeyek, hargaDipaparkan) {
+    saizTerpilih = jenisRempeyek;
+    hargaTerpilih = hargaDipaparkan;
+    
+    document.getElementById('hargaPilihanRempeyek').textContent = "RM" + hargaDipaparkan + ".00";
+    
+    document.getElementById('btnRempeyekKacangTanah').classList.remove('pilihan-aktif');
+    document.getElementById('btnRempeyekKacangHijau').classList.remove('pilihan-aktif');
+    if (jenisRempeyek === 'kacangTanah') {
+        document.getElementById('btnRempeyekKacangTanah').classList.add('pilihan-aktif');
+    } else {
+        document.getElementById('btnRempeyekKacangHijau').classList.add('pilihan-aktif');
     }
        const butang = document.getElementById('btnTambahTroli');
     butang.disabled = false;
@@ -761,6 +817,15 @@ function tambahKeTroli() {
             return;
         }
         namaAkhir = "Tart Nenas 916 (" + (saizTerpilih === 'kecil' ? "Saiz Kecil" : "Saiz Besar") + ")";
+        hargaAkhir = hargaTerpilih;
+    }
+        // === KHUSUS REMPEYEK ===
+    if (produkSemasa.nama === "Rempeyek") {
+        if (!saizTerpilih || !hargaTerpilih) {
+            alert("⚠️ Sila pilih jenis rempeyek dahulu!");
+            return;
+        }
+        namaAkhir = "Rempeyek (" + (saizTerpilih === 'kacangTanah' ? "Kacang Tanah" : "Kacang Hijau") + ")";
         hargaAkhir = hargaTerpilih;
     }
 
@@ -874,6 +939,8 @@ let browniesKecik = 0;
 let semperitKecik = 0;
 let blackoutKecik = 0;
 let setRahmah = 0;
+let rempeyekKacangTanah = 0;
+let rempeyekKacangHijau = 0;
 
 let pesananTeks = "";
 
@@ -911,6 +978,12 @@ troli.forEach(item => {
       if(namaKuih === "Brownies") browniesKecik += item.kuantiti;
       if(namaKuih === "Semperit") semperitKecik += item.kuantiti;
       if(namaKuih === "Blackout Cookies") blackoutKecik += item.kuantiti;
+      if(item.nama === "Rempeyek (Kacang Tanah)") {
+    rempeyekKacangTanah += item.kuantiti;
+  }
+  if(item.nama === "Rempeyek (Kacang Hijau)") {
+    rempeyekKacangHijau += item.kuantiti;
+  }
     });
   }
 });
@@ -935,6 +1008,8 @@ const pesanan = {
     semperitKecik: semperitKecik,
     blackoutKecik: blackoutKecik,
     setRahmah: setRahmah
+    rempeyekKacangTanah:      rempeyekKacangTanah,
+    rempeyekKacangHijau: rempeyekKacangHijau
 };
 
     try {
